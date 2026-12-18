@@ -65,20 +65,7 @@
       margin: '0'
     });
 
-    var statusLink = document.createElement('a');
-    statusLink.href = 'https://bainarinoakaunto.github.io/status/';
-    statusLink.textContent = 'システム稼働状況はこちら';
-    statusLink.target = '_blank';
-    statusLink.rel = 'noopener noreferrer';
-    Object.assign(statusLink.style, {
-      display: 'inline-block',
-      marginTop: '18px',
-      color: '#2563eb',
-      fontSize: '14px',
-      textDecoration: 'underline'
-    });
-
-    content.append(heading, message, statusLink);
+    content.append(heading, message);
     maintenanceOverlay.appendChild(content);
     document.body.appendChild(maintenanceOverlay);
     document.title = 'メンテナンス中';
