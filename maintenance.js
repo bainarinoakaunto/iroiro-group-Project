@@ -66,7 +66,7 @@
     });
 
     var statusLink = document.createElement('a');
-    statusLink.href = 'https://bainarinoakaunto.github.io/bainariweb/status';
+    statusLink.href = 'https://bainarinoakaunto.github.io/status/';
     statusLink.textContent = 'システム稼働状況はこちら';
     statusLink.target = '_blank';
     statusLink.rel = 'noopener noreferrer';
