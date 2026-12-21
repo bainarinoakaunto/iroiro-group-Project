@@ -12,17 +12,17 @@
       <title>【重要】システムメンテナンス実施のお知らせ</title>
       <link>https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</link>
       <guid isPermaLink="true">https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</guid>
-      <description><![CDATA[2026年12月18日17:00以降、約1年ぶりとなるシステムメンテナンスを実施しました。システムの安全性を高めるため、脆弱性につながる可能性のある設定や処理を点検し、ページ間の連携部分などに対して脆弱性修正パッチを適用しました。アクセス管理やデータの取り扱い、各サービス間の連携についても見直しを行いました。]]></description>
+      <description><![CDATA[2026年12月18日17:00以降、通常メンテナンスとしては約1年ぶりとなるシステムメンテナンスを実施しました。システムの安全性を高めるため、脆弱性につながる可能性のある設定や処理を点検し、ページ間の連携部分などに対して脆弱性修正パッチを適用しました。アクセス管理やデータの取り扱い、各サービス間の連携についても見直しを行いました。]]></description>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
       <category>重要なお知らせ</category>
     </item>
 
     <item>
-      <title>【重要】外部サーバーのPHP環境確認に伴う一部サービスの一時停止について</title>
-      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</link>
-      <guid isPermaLink="false">iroiro-important-php-vulnerability-20261217</guid>
-      <description><![CDATA[外部サーバーでPHPが利用されていることを確認したため、安全性の確認と必要な対応を目的に関連サービスを一時停止しました。ホームページ自体ではPHPを使用していないため、閲覧・表示への影響はありませんでした。]]></description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+      <title>【重要】PHP脆弱性に伴う緊急メンテナンスおよびサービス再開のお知らせ</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/php-security-notice.html</link>
+      <guid isPermaLink="true">https://bainarinoakaunto.github.io/iroiro-group-Project/php-security-notice.html</guid>
+      <description><![CDATA[2026年10月21日から10月23日まで、PHPの重大なセキュリティ上の問題を受けて緊急メンテナンスを実施しました。必要なセキュリティ対策と監視体制の強化を行い、サービスを再開しました。ホームページ自体ではPHPを使用していないため、閲覧・表示への影響はありませんでした。]]></description>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 +0900</pubDate>
       <category>重要なお知らせ</category>
     </item>
 
