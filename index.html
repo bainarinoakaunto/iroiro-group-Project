@@ -128,67 +128,70 @@ h2 {
   background: #fff;
 }
 
-/* ===== IMPORTANT MAINTENANCE NOTICE ===== */
+/* ===== IMPORTANT NOTICE: SIMPLE HAND-CRAFTED CARD DESIGN ===== */
 .maintenance-alert {
   position: relative;
-  border: 2px solid #e3a008;
-  border-left: 8px solid #d97706;
-  background: #fff8e8;
-  box-shadow: 0 4px 16px rgba(146, 92, 0, 0.12);
+  border: 1px solid #d8dce1;
+  border-left: 4px solid #6b8298;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(30, 45, 60, 0.05);
 }
 .maintenance-alert::before {
   content: "重要なお知らせ";
   display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 12px;
-  border-radius: 5px;
-  background: #b45309;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .04em;
+  margin-bottom: 10px;
+  padding: 2px 8px;
+  border: 1px solid #d5dce3;
+  border-radius: 3px;
+  background: #f4f6f8;
+  color: #526273;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
 }
 .maintenance-alert .maintenance-title {
   display: inline-block;
-  margin: 2px 0 8px;
-  color: #8a3b08;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-.maintenance-alert .maintenance-date {
-  color: #704214;
+  margin: 3px 0 7px;
+  color: #263746;
+  font-size: 1.08rem;
   font-weight: 700;
 }
+.maintenance-alert .maintenance-date {
+  color: #777f87;
+  font-size: .9rem;
+  font-weight: 600;
+}
 
-
-/* ===== SEPARATE IMPORTANT NEWS SECTION ===== */
+/* ===== IMPORTANT NEWS SECTION ===== */
 .important-news-section {
   max-width: 900px;
   margin: 30px auto;
   padding: 22px 24px;
-  border: 2px solid #e3a008;
-  background: #fffaf0;
-  box-shadow: 0 3px 12px rgba(146, 92, 0, 0.08);
+  border: 1px solid #d9dee3;
+  border-radius: 5px;
+  background: #f8f9fa;
 }
 .important-news-section h2 {
-  color: #8a3b08;
-  font-size: 1.45rem;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #f1d49a;
+  color: #293b4b;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #d9dee3;
 }
 .important-news-section .maintenance-alert {
   margin-top: 12px;
   margin-bottom: 0;
   padding: 16px 18px;
+  border-radius: 4px;
 }
 .important-news-section .maintenance-alert::before {
   margin-bottom: 7px;
-  padding: 3px 9px;
-  font-size: 12px;
+  padding: 2px 7px;
+  font-size: 11px;
 }
 .important-news-section .maintenance-title {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 @media (max-width: 600px) {
   .important-news-section {
@@ -197,41 +200,45 @@ h2 {
   }
 }
 
-
-
 /* ===== EXPANDABLE IMPORTANT NOTICE ===== */
 .important-expand {
   cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.important-expand:hover {
+  border-color: #aebbc6;
+  background: #fcfcfd;
 }
 .important-expand summary {
   list-style: none;
   cursor: pointer;
   position: relative;
-  padding-right: 28px;
+  padding-right: 30px;
 }
 .important-expand summary::-webkit-details-marker { display: none; }
 .important-expand summary::after {
   content: "+";
   position: absolute;
-  right: 2px;
+  right: 3px;
   top: 50%;
   transform: translateY(-50%);
-  color: #8a3b08;
-  font-size: 25px;
-  font-weight: 700;
+  color: #526779;
+  font-size: 22px;
+  font-weight: 400;
 }
 .important-expand[open] summary::after { content: "−"; }
 .important-expand .expand-hint {
   display: block;
   margin-top: 5px;
-  color: #805b2b;
-  font-size: .85rem;
+  color: #7b858e;
+  font-size: .82rem;
 }
 .important-expand[open] .expand-hint { display: none; }
 .important-expand .important-detail {
-  margin-top: 14px;
-  padding-top: 13px;
-  border-top: 1px solid #efd7a8;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #e1e5e9;
+  color: #343b42;
   cursor: text;
 }
 .important-expand .important-detail p + p { margin-top: 9px; }
