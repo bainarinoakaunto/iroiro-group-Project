@@ -160,6 +160,23 @@ h2 {
   font-weight: 700;
 }
 
+
+/* ===== SEPARATE IMPORTANT NEWS SECTION ===== */
+.important-news-section {
+  border: 2px solid #e3a008;
+  background: #fffaf0;
+  box-shadow: 0 5px 20px rgba(146, 92, 0, 0.10);
+}
+.important-news-section h2 {
+  color: #8a3b08;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f1d49a;
+}
+.important-news-section .maintenance-alert {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
 /* ===== FOOTER ===== */
 footer {
   text-align: center;
@@ -261,9 +278,10 @@ footer {
 </div>
 
   
-<section id="news">
-<h2>お知らせ</h2>
-<!-- 2026年12月 システムメンテナンスのお知らせ：重要表示 -->
+<!-- ===== IMPORTANT NEWS: 独立した重要なお知らせ枠 ===== -->
+<section id="important-news" class="important-news-section">
+<h2>重要なお知らせ</h2>
+<!-- 2026年12月 システムメンテナンスのお知らせ -->
 <div class="card maintenance-alert">
 <p>
 <strong class="maintenance-date">2026.12.18</strong><br>
@@ -272,6 +290,11 @@ footer {
 <strong>実施理由：</strong>システムの安全性を高めるため、脆弱性につながる可能性のある設定や処理を点検し、ページ間の連携部分などに対して脆弱性修正パッチを適用しました。また、アクセス管理やデータの取り扱い、各サービス間の連携についても見直しを行い、第三者による不正利用や情報漏えいなどのリスク低減を図りました。これらの対応を通じて、安心してサービスを利用できる状態を維持することを目的として実施しました。
 </p>
 </div>
+</section>
+
+<section id="news">
+<h2>お知らせ</h2>
+
  <a href="./" target="_blank" class="card" style="display:block;">
 <p>
   <strong>2026.6.20.pm:21:51</strong>
