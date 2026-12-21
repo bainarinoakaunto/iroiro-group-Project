@@ -198,6 +198,44 @@ h2 {
 }
 
 
+
+/* ===== EXPANDABLE IMPORTANT NOTICE ===== */
+.important-expand {
+  cursor: pointer;
+}
+.important-expand summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-right: 28px;
+}
+.important-expand summary::-webkit-details-marker { display: none; }
+.important-expand summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a3b08;
+  font-size: 25px;
+  font-weight: 700;
+}
+.important-expand[open] summary::after { content: "−"; }
+.important-expand .expand-hint {
+  display: block;
+  margin-top: 5px;
+  color: #805b2b;
+  font-size: .85rem;
+}
+.important-expand[open] .expand-hint { display: none; }
+.important-expand .important-detail {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #efd7a8;
+  cursor: text;
+}
+.important-expand .important-detail p + p { margin-top: 9px; }
+
 /* ===== RSS BUTTON ===== */
 .rss-button {
   display: inline-flex;
@@ -343,14 +381,19 @@ footer {
 </p>
 </div>
 
-<!-- 2026年12月 PHP脆弱性に関する重要なお知らせ -->
-<div class="card maintenance-alert">
-<p>
+<!-- 2026年12月 PHP脆弱性に関する重要なお知らせ：クリックで詳細表示 -->
+<details class="card maintenance-alert important-expand">
+<summary>
 <strong class="maintenance-date">2026.12.17</strong><br>
-<strong class="maintenance-title">PHPの脆弱性に関する対応について</strong><br>
-PHP環境に関する脆弱性リスクへの対応として、対象システムの点検・保守作業および動作確認を実施しました。安全性を確保するため、関連サービスを一時的にメンテナンス状態とし、確認作業を進めました。
-</p>
+<strong class="maintenance-title">PHPの脆弱性に関する対応について</strong>
+<span class="expand-hint">押すと詳細を表示</span>
+</summary>
+<div class="important-detail">
+<p>PHP環境に関する脆弱性リスクへの対応として、対象システムの点検・保守作業および動作確認を実施しました。</p>
+<p><strong>対応内容：</strong>安全性を確保するため、関連サービスを一時的にメンテナンス状態とし、対象環境の確認と保守作業を進めました。</p>
+<p><strong>目的：</strong>脆弱性に起因するリスクを低減し、サービスを安全に利用できる状態を維持することを目的としています。</p>
 </div>
+</details>
 </section>
 
 <section id="news">
