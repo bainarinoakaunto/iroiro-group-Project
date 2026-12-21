@@ -38,7 +38,7 @@
   function sendAccessLog() {
     var params = new URLSearchParams();
     params.set('entry.1390942320', new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }));
-    params.set('entry.600562719', location.href);
+    params.set('entry.600562719', location.origin + location.pathname);
     params.set('entry.32786128', document.title || '');
     params.set('entry.318452337', getDevice());
     params.set('entry.1152326462', getOS());
@@ -87,7 +87,7 @@
 
     var message = document.createElement('div');
     message.className = 'iroiro-access-notice-text';
-    message.textContent = 'このサイトでは、アクセス日時・ページURL・ページ名・端末・OS・ブラウザ等のアクセス情報を記録しています。個人を識別・特定できる情報は取得していません。';
+    message.textContent = 'このサイトでは、アクセス日時・ページURL・ページ名・端末・OS・ブラウザ等のアクセス情報を記録しています。個人を識別・特定できる情報は取得していません。URLの検索語や追加パラメータは記録しません。';
 
     var button = document.createElement('button');
     button.type = 'button';
