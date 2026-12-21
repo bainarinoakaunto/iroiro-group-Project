@@ -27,11 +27,11 @@
 
   function getBrowser() {
     var ua = navigator.userAgent || '';
-    if (/Edg\//i.test(ua)) return 'Microsoft Edge';
-    if (/OPR\//i.test(ua)) return 'Opera';
-    if (/Firefox\//i.test(ua)) return 'Firefox';
-    if (/Chrome\//i.test(ua)) return 'Google Chrome';
-    if (/Safari\//i.test(ua)) return 'Safari';
+    if (/Edg\\//i.test(ua)) return 'Microsoft Edge';
+    if (/OPR\\//i.test(ua)) return 'Opera';
+    if (/Firefox\\//i.test(ua)) return 'Firefox';
+    if (/Chrome\\//i.test(ua)) return 'Google Chrome';
+    if (/Safari\\//i.test(ua)) return 'Safari';
     return 'その他 / 不明';
   }
 
@@ -87,7 +87,7 @@
 
     var message = document.createElement('div');
     message.className = 'iroiro-access-notice-text';
-    message.textContent = 'このサイトでは、アクセス日時・ページURL・ページ名・端末・OS・ブラウザ等のアクセス情報を記録しています。';
+    message.textContent = 'このサイトでは、アクセス日時・ページURL・ページ名・端末・OS・ブラウザ等のアクセス情報を記録しています。個人を識別・特定できる情報は取得していません。';
 
     var button = document.createElement('button');
     button.type = 'button';
