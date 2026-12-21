@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>なんでも会社 - お知らせ</title>
+    <link>https://bainarinoakaunto.github.io/iroiro-group-Project/</link>
+    <description>なんでも会社の重要なお知らせ・サービス更新情報を配信します。</description>
+    <language>ja</language>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <generator>なんでも会社 RSS 2.0</generator>
+
+    <item>
+      <title>【重要】システムメンテナンス実施のお知らせ</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</link>
+      <guid isPermaLink="true">https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</guid>
+      <description><![CDATA[2026年12月18日17:00以降、約1年ぶりとなるシステムメンテナンスを実施しました。システムの安全性を高めるため、脆弱性につながる可能性のある設定や処理を点検し、ページ間の連携部分などに対して脆弱性修正パッチを適用しました。アクセス管理やデータの取り扱い、各サービス間の連携についても見直しを行いました。]]></description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+      <category>重要なお知らせ</category>
+    </item>
+
+    <item>
+      <title>サービスシステムトラブル解消のご案内</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/</link>
+      <guid isPermaLink="false">iroiro-news-20260620</guid>
+      <description><![CDATA[カード情報管理システムにて全機能が使えない問題について、バックアップデータにより短期間で復旧したことをお知らせします。]]></description>
+      <pubDate>Sat, 20 Jun 2026 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>サービス運営移行のお知らせ</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/web.pdf</link>
+      <guid isPermaLink="false">iroiro-news-20260410</guid>
+      <description><![CDATA[サービス運営移行についてのお知らせです。詳細は掲載資料をご確認ください。]]></description>
+      <pubDate>Fri, 10 Apr 2026 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>今後のサービス運用方針について</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/運用方針.pdf</link>
+      <guid isPermaLink="false">iroiro-news-20260323</guid>
+      <description><![CDATA[今後のサービス運用方針についてのお知らせです。詳細は掲載資料をご確認ください。]]></description>
+      <pubDate>Mon, 23 Mar 2026 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>デジスタ（デジタルスタンプサービス）不具合について</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/障害報告書.pdf</link>
+      <guid isPermaLink="false">iroiro-news-20250222</guid>
+      <description><![CDATA[デジタルスタンプサービスの不具合に関するお知らせです。詳細は報告書をご確認ください。]]></description>
+      <pubDate>Sat, 22 Feb 2025 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>いろいろ Group 公式サイトの機能を追加しました</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/</link>
+      <guid isPermaLink="false">iroiro-news-20260120</guid>
+      <description><![CDATA[いろいろ Group 公式サイトにNEWS機能を追加しました。]]></description>
+      <pubDate>Tue, 20 Jan 2026 00:00:00 +0900</pubDate>
+    </item>
+
+    <item>
+      <title>年末年始の受付について</title>
+      <link>https://bainarinoakaunto.github.io/iroiro-group-Project/年末年始の受付%20(2).pdf.pdf</link>
+      <guid isPermaLink="false">iroiro-news-20251210</guid>
+      <description><![CDATA[年末年始の受付についてのお知らせです。]]></description>
+      <pubDate>Wed, 10 Dec 2025 00:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
