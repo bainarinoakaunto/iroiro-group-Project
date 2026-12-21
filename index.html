@@ -177,6 +177,38 @@ h2 {
   margin-bottom: 0;
 }
 
+
+/* ===== RSS BUTTON ===== */
+.rss-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #e87522;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(0,0,0,.12);
+  transition: background .2s ease, transform .2s ease;
+}
+.rss-button:hover {
+  background: #c85b12;
+  transform: translateY(-1px);
+}
+.rss-button .rss-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+
 /* ===== FOOTER ===== */
 footer {
   text-align: center;
@@ -294,6 +326,10 @@ footer {
 
 <section id="news">
 <h2>お知らせ</h2>
+<a class="rss-button" href="./rss.xml" target="_blank" rel="noopener noreferrer" type="application/rss+xml" aria-label="お知らせのRSSフィードを開く">
+  <span class="rss-mark">◔</span>
+  RSSでお知らせを受け取る
+</a>
 
  <a href="./" target="_blank" class="card" style="display:block;">
 <p>
