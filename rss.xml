@@ -18,10 +18,10 @@
     </item>
 
     <item>
-      <title>【重要】PHPの脆弱性に関する対応について</title>
+      <title>【重要】外部サーバーのPHP環境確認に伴う一部サービスの一時停止について</title>
       <link>https://bainarinoakaunto.github.io/iroiro-group-Project/#important-news</link>
       <guid isPermaLink="false">iroiro-important-php-vulnerability-20261217</guid>
-      <description><![CDATA[PHP環境に関する脆弱性リスクへの対応として、対象システムの点検・保守作業および動作確認を実施しました。安全性を確保するため、関連サービスを一時的にメンテナンス状態とし、確認作業を進めました。]]></description>
+      <description><![CDATA[外部サーバーでPHPが利用されていることを確認したため、安全性の確認と必要な対応を目的に関連サービスを一時停止しました。ホームページ自体ではPHPを使用していないため、閲覧・表示への影響はありませんでした。]]></description>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
       <category>重要なお知らせ</category>
     </item>
