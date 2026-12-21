@@ -128,6 +128,38 @@ h2 {
   background: #fff;
 }
 
+/* ===== IMPORTANT MAINTENANCE NOTICE ===== */
+.maintenance-alert {
+  position: relative;
+  border: 2px solid #e3a008;
+  border-left: 8px solid #d97706;
+  background: #fff8e8;
+  box-shadow: 0 4px 16px rgba(146, 92, 0, 0.12);
+}
+.maintenance-alert::before {
+  content: "重要なお知らせ";
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 5px;
+  background: #b45309;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.maintenance-alert .maintenance-title {
+  display: inline-block;
+  margin: 2px 0 8px;
+  color: #8a3b08;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.maintenance-alert .maintenance-date {
+  color: #704214;
+  font-weight: 700;
+}
+
 /* ===== FOOTER ===== */
 footer {
   text-align: center;
@@ -231,11 +263,11 @@ footer {
   
 <section id="news">
 <h2>お知らせ</h2>
-<!-- 2026年12月 システムメンテナンスのお知らせ -->
-<div class="card">
+<!-- 2026年12月 システムメンテナンスのお知らせ：重要表示 -->
+<div class="card maintenance-alert">
 <p>
-<strong>2026.12.18</strong><br>
-<strong>システムメンテナンス実施のお知らせ</strong><br>
+<strong class="maintenance-date">2026.12.18</strong><br>
+<strong class="maintenance-title">システムメンテナンス実施のお知らせ</strong><br>
 2026年12月18日17:00以降、約1年ぶりとなるシステムメンテナンスを実施しました。<br>
 <strong>実施理由：</strong>システムの安全性を高めるため、脆弱性につながる可能性のある設定や処理を点検し、ページ間の連携部分などに対して脆弱性修正パッチを適用しました。また、アクセス管理やデータの取り扱い、各サービス間の連携についても見直しを行い、第三者による不正利用や情報漏えいなどのリスク低減を図りました。これらの対応を通じて、安心してサービスを利用できる状態を維持することを目的として実施しました。
 </p>
