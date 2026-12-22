@@ -1,6 +1,8 @@
 /* BAINARI centralized maintenance control
- * Reads the central service status API. When a service is under maintenance,
- * the page content is replaced (not covered by a floating overlay).
+ * Matches the current page to the central JSON by service ID (services[].key).
+ * A page must declare its ID with:
+ * <meta name="bainari-service-id" content="waterlog">
+ * or data-bainari-service-id on html/body/script.
  */
 (function () {
   'use strict';
@@ -8,47 +10,36 @@
   var STATUS_API_URL = 'https://script.google.com/macros/s/AKfycbwOJATEtUjlnDH0ufn1ypC4NJwjCtcmFlDanMp5Qwgg2Cc4aY9g8n3Si_oLkUVErP5QaA/exec';
   var CHECK_INTERVAL = 60000;
   var REQUEST_TIMEOUT = 15000;
-  var FALLBACK_KEY = 'iroiro';
   var maintenanceShown = false;
   var checking = false;
 
-  function normalizeUrl(value) {
-    try {
-      var u = new URL(String(value), location.href);
-      return u.origin + u.pathname.replace(/\/$/, '');
-    } catch (e) {
-      return '';
+  function getServiceId() {
+    var meta = document.querySelector('meta[name="bainari-service-id"]');
+    if (meta && meta.content) return String(meta.content).trim();
+
+    var htmlId = document.documentElement && document.documentElement.getAttribute('data-bainari-service-id');
+    if (htmlId) return String(htmlId).trim();
+
+    var bodyId = document.body && document.body.getAttribute('data-bainari-service-id');
+    if (bodyId) return String(bodyId).trim();
+
+    var scripts = document.querySelectorAll('script[data-bainari-service-id]');
+    for (var i = 0; i < scripts.length; i++) {
+      var id = scripts[i].getAttribute('data-bainari-service-id');
+      if (id) return String(id).trim();
     }
+    return '';
   }
 
-  function matchesCurrentPage(service) {
-    if (!service) return false;
-    var current = normalizeUrl(location.href);
-    var candidates = [
-      service.url,
-      service.homepage,
-      service.pageUrl,
-      service.siteUrl,
-      service.href
-    ];
-    for (var i = 0; i < candidates.length; i++) {
-      if (candidates[i]) {
-        var target = normalizeUrl(candidates[i]);
-        if (target === current) return true;
-        try {
-          var targetUrl = new URL(String(candidates[i]), location.href);
-          var currentUrl = new URL(location.href);
-          var targetPath = targetUrl.pathname.replace(/\/$/, '');
-          if (targetUrl.origin === currentUrl.origin && (!targetPath || targetPath === '/')) return true;
-          if (targetUrl.origin === currentUrl.origin && targetPath && currentUrl.pathname.indexOf(targetPath + '/') === 0) return true;
-        } catch (e) {}
-      }
+  function findService(services, serviceId) {
+    if (!serviceId) return null;
+    for (var i = 0; i < services.length; i++) {
+      var service = services[i];
+      if (!service) continue;
+      var key = String(service.key || service.id || '').trim();
+      if (key === serviceId) return service;
     }
-    if (String(service.key || '').trim() === FALLBACK_KEY) {
-      return location.hostname === 'bainarinoakaunto.github.io' &&
-        location.pathname.indexOf('/iroiro-group-Project/') === 0;
-    }
-    return false;
+    return null;
   }
 
   function renderMaintenance(service, updatedAt) {
@@ -73,7 +64,7 @@
     var message = document.createElement('p');
     var serviceName = service && service.name ? String(service.name) : '';
     message.textContent = (serviceName ? serviceName + 'は、' : 'このサービスは、') +
-      '現在メンテナンスを実施しております。\n' +
+      '現在メンテナンスを実施しております。\\n' +
       'ご不便をおかけいたしますが、時間をおいてから再度アクセスしてください。';
     message.style.whiteSpace = 'pre-line';
     var brand = document.createElement('div');
@@ -84,14 +75,12 @@
     page.appendChild(message);
     page.appendChild(brand);
 
-    // Replace the document body itself; do not place a fixed overlay over the old page.
+    // Replace the whole body instead of displaying a layer over the original page.
     document.body.replaceChildren(page);
   }
 
   function restorePage() {
-    if (!maintenanceShown) return;
-    // Reload the original document after the central status returns to normal.
-    location.reload();
+    if (maintenanceShown) location.reload();
   }
 
   async function checkStatus() {
@@ -101,7 +90,11 @@
     var timeoutId = window.setTimeout(function () {
       controller.abort();
     }, REQUEST_TIMEOUT);
+
     try {
+      var serviceId = getServiceId();
+      if (!serviceId) return;
+
       var url = new URL(STATUS_API_URL);
       url.searchParams.set('_', String(Date.now()));
       var response = await fetch(url.toString(), {
@@ -114,11 +107,15 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       var data = await response.json();
       if (!data || !Array.isArray(data.services)) {
-        throw new Error('services配列がありません');
+        throw new Error('中央JSONにservices配列がありません');
       }
 
-      var service = data.services.find(matchesCurrentPage);
-      if (!service) return;
+      var service = findService(data.services, serviceId);
+      if (!service) {
+        console.warn('[BAINARI] 中央JSONにサービスID "' + serviceId + '" が見つかりません。');
+        return;
+      }
+
       var status = String(service.status || '').trim();
       if (status === 'メンテナンス中') {
         renderMaintenance(service, data.updatedAt);
@@ -126,7 +123,6 @@
         restorePage();
       }
     } catch (error) {
-      // API failure does not falsely declare the service under maintenance.
       console.warn('[BAINARI] メンテナンス状況を確認できませんでした。', error);
     } finally {
       window.clearTimeout(timeoutId);
