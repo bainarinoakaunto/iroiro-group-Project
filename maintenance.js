@@ -49,12 +49,12 @@
 
     var style = document.createElement('style');
     style.textContent =
-      'html,body{margin:0!important;min-height:100%!important;background:#f5f7f8!important;color:#263238!important;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif!important}' +
-      'body{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100vh!important;padding:24px!important;box-sizing:border-box!important}' +
-      '#bainari-maintenance-page{width:min(680px,100%);margin:auto;text-align:center;padding:42px 28px;background:#fff;border:1px solid #e1e7eb;border-radius:16px;box-shadow:0 8px 30px rgba(20,40,50,.08);box-sizing:border-box}' +
-      '#bainari-maintenance-page h1{font-size:clamp(23px,4vw,30px);margin:0 0 18px;color:#263238}' +
-      '#bainari-maintenance-page p{font-size:15px;line-height:1.9;margin:0;color:#53636b}' +
-      '#bainari-maintenance-page .brand{margin-top:24px;font-size:12px;color:#87949a}';
+      'html,body{margin:0!important;min-height:100%!important;background:#f4f6f8!important;color:#222!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif!important}' +
+      'body{display:flex!important;align-items:flex-start!important;justify-content:center!important;min-height:100vh!important;padding:24px 20px!important;box-sizing:border-box!important}' +
+      '#bainari-maintenance-page{width:min(760px,100%);margin:0 auto!important;text-align:left;padding:28px 24px;background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 2px 5px rgba(30,45,60,.05);box-sizing:border-box}' +
+      '#bainari-maintenance-page h1{font-size:clamp(22px,3.5vw,30px);margin:0 0 18px;color:#263746}' +
+      '#bainari-maintenance-page p{font-size:15px;line-height:1.9;margin:0;color:#343b42}' +
+      '#bainari-maintenance-page .brand{margin-top:20px;font-size:12px;color:#777f87;border-top:1px solid #eee;padding-top:12px}';
     document.head.appendChild(style);
 
     var page = document.createElement('main');
