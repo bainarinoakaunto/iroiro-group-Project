@@ -32,7 +32,17 @@
       service.href
     ];
     for (var i = 0; i < candidates.length; i++) {
-      if (candidates[i] && normalizeUrl(candidates[i]) === current) return true;
+      if (candidates[i]) {
+        var target = normalizeUrl(candidates[i]);
+        if (target === current) return true;
+        try {
+          var targetUrl = new URL(String(candidates[i]), location.href);
+          var currentUrl = new URL(location.href);
+          var targetPath = targetUrl.pathname.replace(/\\/$/, '');
+          if (targetUrl.origin === currentUrl.origin && (!targetPath || targetPath === '/')) return true;
+          if (targetUrl.origin === currentUrl.origin && targetPath && currentUrl.pathname.indexOf(targetPath + '/') === 0) return true;
+        } catch (e) {}
+      }
     }
     if (String(service.key || '').trim() === FALLBACK_KEY) {
       return location.hostname === 'bainarinoakaunto.github.io' &&
@@ -85,7 +95,7 @@
   }
 
   async function checkStatus() {
-    if (checking || maintenanceShown) return;
+    if (checking) return;
     checking = true;
     var controller = new AbortController();
     var timeoutId = window.setTimeout(function () {
