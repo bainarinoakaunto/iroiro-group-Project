@@ -107,9 +107,20 @@
     document.body.appendChild(notice);
   }
 
+  function loadMaintenanceControl() {
+    var script = document.createElement('script');
+    script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js';
+    script.async = true;
+    script.onerror = function () {
+      console.warn('[BAINARI] メンテナンス状況の読み込みに失敗しました。');
+    };
+    document.head.appendChild(script);
+  }
+
   function start() {
     showNotice();
     sendAccessLog();
+    loadMaintenanceControl();
   }
 
   if (document.readyState === 'loading') {
