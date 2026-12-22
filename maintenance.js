@@ -15,7 +15,7 @@
   function normalizeUrl(value) {
     try {
       var u = new URL(String(value), location.href);
-      return u.origin + u.pathname.replace(/\\/$/, '');
+      return u.origin + u.pathname.replace(/\/$/, '');
     } catch (e) {
       return '';
     }
@@ -38,7 +38,7 @@
         try {
           var targetUrl = new URL(String(candidates[i]), location.href);
           var currentUrl = new URL(location.href);
-          var targetPath = targetUrl.pathname.replace(/\\/$/, '');
+          var targetPath = targetUrl.pathname.replace(/\/$/, '');
           if (targetUrl.origin === currentUrl.origin && (!targetPath || targetPath === '/')) return true;
           if (targetUrl.origin === currentUrl.origin && targetPath && currentUrl.pathname.indexOf(targetPath + '/') === 0) return true;
         } catch (e) {}
