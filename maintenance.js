@@ -1,94 +1,99 @@
-/* iroiro-group maintenance gate
- * services[].key === "iroiro" を60秒ごとに確認します。
- * API取得失敗時は既存ページを維持します。
+/* BAINARI centralized maintenance control
+ * Reads the central service status API. When a service is under maintenance,
+ * the page content is replaced (not covered by a floating overlay).
  */
 (function () {
   'use strict';
 
   var STATUS_API_URL = 'https://script.google.com/macros/s/AKfycbwOJATEtUjlnDH0ufn1ypC4NJwjCtcmFlDanMp5Qwgg2Cc4aY9g8n3Si_oLkUVErP5QaA/exec';
-  var TARGET_KEY = 'iroiro';
-  var CHECK_INTERVAL = 60 * 1000;
+  var CHECK_INTERVAL = 60000;
   var REQUEST_TIMEOUT = 15000;
-  var ORIGINAL_TITLE = document.title;
+  var FALLBACK_KEY = 'iroiro';
+  var maintenanceShown = false;
   var checking = false;
-  var maintenanceOverlay = null;
 
-  function showMaintenance() {
-    if (maintenanceOverlay || !document.body) return;
-
-    maintenanceOverlay = document.createElement('div');
-    maintenanceOverlay.id = 'iroiro-maintenance-screen';
-    maintenanceOverlay.setAttribute('role', 'alert');
-    maintenanceOverlay.setAttribute('aria-live', 'assertive');
-
-    Object.assign(maintenanceOverlay.style, {
-      position: 'fixed',
-      inset: '0',
-      zIndex: '2147483647',
-      width: '100%',
-      minHeight: '100%',
-      overflow: 'auto',
-      background: '#f8f8f8',
-      color: '#333333',
-      textAlign: 'center',
-      boxSizing: 'border-box',
-      padding: '1px 20px',
-      fontFamily: 'Arial, "Noto Sans JP", sans-serif'
-    });
-
-    var content = document.createElement('div');
-    Object.assign(content.style, {
-      maxWidth: '700px',
-      margin: '0 auto',
-      paddingTop: 'clamp(70px, 18vh, 180px)'
-    });
-
-    var heading = document.createElement('h2');
-    heading.textContent = 'ただいまメンテナンス中です';
-    Object.assign(heading.style, {
-      fontSize: '24px',
-      fontWeight: 'bold',
-      margin: '0 0 18px'
-    });
-
-    var message = document.createElement('p');
-    message.append(
-      '現在、システムメンテナンスを実施しております。',
-      document.createElement('br'),
-      'ご不便をおかけいたしますが、',
-      document.createElement('br'),
-      'しばらく経ってから再度アクセスしてください。'
-    );
-    Object.assign(message.style, {
-      fontSize: '16px',
-      lineHeight: '1.9',
-      margin: '0'
-    });
-
-    content.append(heading, message);
-    maintenanceOverlay.appendChild(content);
-    document.body.appendChild(maintenanceOverlay);
-    document.title = 'メンテナンス中';
-  }
-
-  function hideMaintenance() {
-    if (maintenanceOverlay) {
-      maintenanceOverlay.remove();
-      maintenanceOverlay = null;
+  function normalizeUrl(value) {
+    try {
+      var u = new URL(String(value), location.href);
+      return u.origin + u.pathname.replace(/\\/$/, '');
+    } catch (e) {
+      return '';
     }
-    document.title = ORIGINAL_TITLE;
   }
 
-  async function getStatusData() {
+  function matchesCurrentPage(service) {
+    if (!service) return false;
+    var current = normalizeUrl(location.href);
+    var candidates = [
+      service.url,
+      service.homepage,
+      service.pageUrl,
+      service.siteUrl,
+      service.href
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (candidates[i] && normalizeUrl(candidates[i]) === current) return true;
+    }
+    if (String(service.key || '').trim() === FALLBACK_KEY) {
+      return location.hostname === 'bainarinoakaunto.github.io' &&
+        location.pathname.indexOf('/iroiro-group-Project/') === 0;
+    }
+    return false;
+  }
+
+  function renderMaintenance(service, updatedAt) {
+    if (maintenanceShown || !document.body) return;
+    maintenanceShown = true;
+    document.title = 'メンテナンス中 | BAINARI';
+
+    var style = document.createElement('style');
+    style.textContent =
+      'html,body{margin:0!important;min-height:100%!important;background:#f5f7f8!important;color:#263238!important;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif!important}' +
+      'body{display:flex!important;align-items:center!important;justify-content:center!important;min-height:100vh!important;padding:24px!important;box-sizing:border-box!important}' +
+      '#bainari-maintenance-page{width:min(680px,100%);margin:auto;text-align:center;padding:42px 28px;background:#fff;border:1px solid #e1e7eb;border-radius:16px;box-shadow:0 8px 30px rgba(20,40,50,.08);box-sizing:border-box}' +
+      '#bainari-maintenance-page h1{font-size:clamp(23px,4vw,30px);margin:0 0 18px;color:#263238}' +
+      '#bainari-maintenance-page p{font-size:15px;line-height:1.9;margin:0;color:#53636b}' +
+      '#bainari-maintenance-page .brand{margin-top:24px;font-size:12px;color:#87949a}';
+    document.head.appendChild(style);
+
+    var page = document.createElement('main');
+    page.id = 'bainari-maintenance-page';
+    var heading = document.createElement('h1');
+    heading.textContent = 'ただいまメンテナンス中です';
+    var message = document.createElement('p');
+    var serviceName = service && service.name ? String(service.name) : '';
+    message.textContent = (serviceName ? serviceName + 'は、' : 'このサービスは、') +
+      '現在メンテナンスを実施しております。\n' +
+      'ご不便をおかけいたしますが、時間をおいてから再度アクセスしてください。';
+    message.style.whiteSpace = 'pre-line';
+    var brand = document.createElement('div');
+    brand.className = 'brand';
+    brand.textContent = 'BAINARI システムメンテナンス' +
+      (updatedAt ? ' ／ 最終更新：' + String(updatedAt) : '');
+    page.appendChild(heading);
+    page.appendChild(message);
+    page.appendChild(brand);
+
+    // Replace the document body itself; do not place a fixed overlay over the old page.
+    document.body.replaceChildren(page);
+  }
+
+  function restorePage() {
+    if (!maintenanceShown) return;
+    // Reload the original document after the central status returns to normal.
+    location.reload();
+  }
+
+  async function checkStatus() {
+    if (checking || maintenanceShown) return;
+    checking = true;
     var controller = new AbortController();
-    var timeoutId = setTimeout(function () {
+    var timeoutId = window.setTimeout(function () {
       controller.abort();
     }, REQUEST_TIMEOUT);
-
     try {
       var url = new URL(STATUS_API_URL);
       url.searchParams.set('_', String(Date.now()));
-
       var response = await fetch(url.toString(), {
         method: 'GET',
         cache: 'no-store',
@@ -96,49 +101,37 @@
         mode: 'cors',
         signal: controller.signal
       });
-
-      if (!response.ok) {
-        throw new Error('ステータスAPIの応答エラー: HTTP ' + response.status);
-      }
-      return await response.json();
-    } finally {
-      clearTimeout(timeoutId);
-    }
-  }
-
-  async function checkStatus() {
-    if (checking) return;
-    checking = true;
-
-    try {
-      var data = await getStatusData();
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      var data = await response.json();
       if (!data || !Array.isArray(data.services)) {
-        throw new Error('APIのJSONに services 配列がありません。');
+        throw new Error('services配列がありません');
       }
 
-      var service = data.services.find(function (item) {
-        return item && String(item.key).trim() === TARGET_KEY;
-      });
-
-      if (!service) {
-        console.warn('[iroiro] 対象サービスが見つかりません。');
-        return;
-      }
-
+      var service = data.services.find(matchesCurrentPage);
+      if (!service) return;
       var status = String(service.status || '').trim();
       if (status === 'メンテナンス中') {
-        showMaintenance();
+        renderMaintenance(service, data.updatedAt);
       } else if (status === '稼働中') {
-        hideMaintenance();
+        restorePage();
       }
-      // その他の状態・取得エラーでは、現在の表示を変更しません。
     } catch (error) {
-      console.warn('[iroiro] 稼働状況を確認できませんでした。', error);
+      // API failure does not falsely declare the service under maintenance.
+      console.warn('[BAINARI] メンテナンス状況を確認できませんでした。', error);
     } finally {
+      window.clearTimeout(timeoutId);
       checking = false;
     }
   }
 
-  checkStatus();
-  window.setInterval(checkStatus, CHECK_INTERVAL);
+  function start() {
+    checkStatus();
+    window.setInterval(checkStatus, CHECK_INTERVAL);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
 })();
