@@ -27,11 +27,11 @@
 
   function getBrowser() {
     var ua = navigator.userAgent || '';
-    if (/Edg\\//i.test(ua)) return 'Microsoft Edge';
-    if (/OPR\\//i.test(ua)) return 'Opera';
-    if (/Firefox\\//i.test(ua)) return 'Firefox';
-    if (/Chrome\\//i.test(ua)) return 'Google Chrome';
-    if (/Safari\\//i.test(ua)) return 'Safari';
+    if (/Edg\//i.test(ua)) return 'Microsoft Edge';
+    if (/OPR\//i.test(ua)) return 'Opera';
+    if (/Firefox\//i.test(ua)) return 'Firefox';
+    if (/Chrome\//i.test(ua)) return 'Google Chrome';
+    if (/Safari\//i.test(ua)) return 'Safari';
     return 'その他 / 不明';
   }
 
