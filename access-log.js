@@ -131,7 +131,7 @@
     if (!serviceId) serviceId = 'iroiro';
 
     var script = document.createElement('script');
-    script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261223-6';
+    script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261224-1';
     if (serviceId) script.setAttribute('data-bainari-service-id', serviceId);
     script.async = true;
     script.onerror = function () {
