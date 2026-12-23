@@ -1,10 +1,10 @@
 /* BAINARI centralized maintenance control
- * Supports legacy and current JSON fields.
- * Declare the service ID with meta[name="bainari-service-id"] or
- * data-bainari-service-id on html/body/script.
+ * All display data (message, start/end datetime) is read from the same central status endpoint.
+ * Service ID: meta[name="bainari-service-id"] or data-bainari-service-id.
  */
 (function () {
   'use strict';
+
   var STATUS_API_URL = 'https://script.google.com/macros/s/AKfycbwOJATEtUjlnDH0ufn1ypC4NJwjCtcmFlDanMp5Qwgg2Cc4aY9g8n3Si_oLkUVErP5QaA/exec';
   var CHECK_INTERVAL = 60000;
   var REQUEST_TIMEOUT = 15000;
@@ -32,23 +32,29 @@
   function firstValue(object, names) {
     for (var i = 0; object && i < names.length; i++) {
       var value = object[names[i]];
-      if (value !== undefined && value !== null && String(value).trim() !== '') return String(value).trim();
+      if (value !== undefined && value !== null && String(value).trim() !== '') {
+        return String(value).trim();
+      }
     }
     return '';
   }
 
-  function displayDate(value) {
-    if (!value) return '';
-    var s = String(value).trim();
-    var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})/);
-    return m ? m[1] + '年' + Number(m[2]) + '月' + Number(m[3]) + '日 ' +
-      ('0' + m[4]).slice(-2) + ':' + m[5] : s;
+  function parseDate(value) {
+    if (!value) return null;
+    var date = new Date(value);
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  function dateOnly(value) {
+    var date = parseDate(value);
+    if (!date) return String(value || '');
+    return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
   }
 
   function findService(services, id) {
     for (var i = 0; i < services.length; i++) {
-      var s = services[i];
-      if (s && String(s.key || s.id || '').trim() === id) return s;
+      var service = services[i];
+      if (service && String(service.key || service.id || '').trim() === id) return service;
     }
     return null;
   }
@@ -64,44 +70,59 @@
   function renderMaintenance(service, data) {
     if (maintenanceShown || !document.body) return;
     maintenanceShown = true;
-    document.title = 'メンテナンス中 | BAINARI';
+    document.title = 'メンテナンスのお知らせ | BAINARI';
+
     var style = document.createElement('style');
     style.textContent =
-      'html,body{margin:0!important;min-height:100%!important;background:#f4f6f8!important;color:#222!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif!important}' +
-      'body{display:flex!important;align-items:flex-start!important;justify-content:center!important;min-height:100vh!important;padding:24px 20px!important;box-sizing:border-box!important}' +
-      '#bainari-maintenance-page{width:min(760px,100%);margin:0 auto!important;padding:28px 24px;background:#fff;border:1px solid #e5e9ed;border-radius:12px;box-shadow:0 2px 5px rgba(30,45,60,.05);box-sizing:border-box}' +
-      '#bainari-maintenance-page h1{font-size:clamp(22px,3.5vw,30px);margin:0 0 18px;color:#263746}' +
-      '#bainari-maintenance-page p{font-size:15px;line-height:1.9;margin:0;color:#343b42;white-space:pre-line}' +
-      '#bainari-maintenance-page .details{margin-top:18px;padding:14px 16px;background:#f5f9fc;border:1px solid #e1ebf2;border-radius:8px;font-size:14px;line-height:1.8}' +
-      '#bainari-maintenance-page .details div+div{margin-top:5px}' +
-      '#bainari-maintenance-page .brand{margin-top:20px;font-size:12px;color:#777f87;border-top:1px solid #eee;padding-top:12px}';
+      '*{box-sizing:border-box}' +
+      'html,body{margin:0;min-height:100%;font-family:"Yu Gothic","Meiryo",sans-serif;color:#111}' +
+      'body{min-height:100vh;background-color:#713b43;background-image:url("https://bainarinoakaunto.github.io/web/labo.png");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}' +
+      '#bainari-maintenance-hero{height:38vh;min-height:240px;display:flex;justify-content:center;align-items:center;background:rgba(205,170,170,.35);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}' +
+      '#bainari-maintenance-wrap{padding:44px 5%;background:rgba(90,32,42,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}' +
+      '#bainari-maintenance-notice{width:100%;max-width:1000px;margin:0 auto;padding:45px 50px;background:rgba(255,255,255,.94);line-height:2}' +
+      '#bainari-maintenance-notice h1{margin:0 0 8px;font-size:24px;font-weight:600;text-align:center;line-height:1.8}' +
+      '#bainari-maintenance-notice h2{margin:0 0 35px;font-size:24px;font-weight:500;text-align:center;line-height:1.8}' +
+      '#bainari-maintenance-notice p{margin:0;font-size:19px;line-height:2.2;overflow-wrap:anywhere}' +
+      '#bainari-maintenance-period{display:block;width:fit-content;max-width:100%;margin:10px auto 18px;padding:8px 18px;border:1px solid rgba(90,32,42,.35);background:rgba(255,255,255,.65);text-align:center;font-size:16px;line-height:1.8}' +
+      '@media(max-width:600px){body{background-attachment:scroll}#bainari-maintenance-hero{height:38vh;min-height:240px}#bainari-maintenance-wrap{padding:44px 5%}#bainari-maintenance-notice{padding:80px 7%}#bainari-maintenance-notice h1,#bainari-maintenance-notice h2{font-size:22px}#bainari-maintenance-notice h2{margin-bottom:32px}#bainari-maintenance-notice p{font-size:19px;line-height:2.2}#bainari-maintenance-period{font-size:15px}}' +
+      '@media(min-width:601px){#bainari-maintenance-wrap{padding:44px 24px}#bainari-maintenance-notice h1,#bainari-maintenance-notice h2{font-size:19px}#bainari-maintenance-notice p{font-size:14px;text-align:center}}';
     document.head.appendChild(style);
 
-    var page = document.createElement('main');
-    page.id = 'bainari-maintenance-page';
-    addText(page, 'h1', '', 'ただいまメンテナンス中です');
-    var name = service && service.name ? String(service.name) : '';
-    var defaultMessage = (name ? name + 'は、' : 'このサービスは、') +
-      '現在メンテナンスを実施しております。\nご不便をおかけいたしますが、時間をおいてから再度アクセスしてください。';
-    var messageText = firstValue(service, ['maintenanceMessage', 'message', 'notice']) ||
-      firstValue(data, ['maintenanceMessage', 'message', 'notice']) || defaultMessage;
-    addText(page, 'p', '', messageText);
+    var hero = document.createElement('header');
+    hero.id = 'bainari-maintenance-hero';
+
+    var wrap = document.createElement('main');
+    wrap.id = 'bainari-maintenance-wrap';
+    var notice = document.createElement('section');
+    notice.id = 'bainari-maintenance-notice';
+
+    addText(notice, 'h1', '', 'ただいまメンテナンス中です');
+    addText(notice, 'h2', '', 'システムメンテナンスのお知らせ');
+
+    var message = firstValue(service, ['maintenanceMessage', 'message', 'notice']) ||
+      firstValue(data, ['maintenanceMessage', 'message', 'notice']);
+    addText(notice, 'p', '', message || '現在、システムメンテナンスを実施しております。');
 
     var start = firstValue(service, ['maintenanceStartAt', 'maintenanceStart', 'startAt']) ||
       firstValue(data, ['maintenanceStartAt', 'maintenanceStart', 'startAt']);
     var end = firstValue(service, ['maintenanceEndAt', 'maintenanceEnd', 'scheduledEndAt', 'endAt']) ||
       firstValue(data, ['maintenanceEndAt', 'maintenanceEnd', 'scheduledEndAt', 'endAt']);
+
     if (start || end) {
-      var details = document.createElement('section');
-      details.className = 'details';
-      if (start) addText(details, 'div', '', '開始日時：' + displayDate(start));
-      if (end) addText(details, 'div', '', '終了予定日時：' + displayDate(end));
-      else addText(details, 'div', '', '終了予定日時：未定');
-      page.appendChild(details);
+      addText(notice, 'p', '', '上記の期間中、');
+      var periodText = start && end ? dateOnly(start) + ' ～ ' + dateOnly(end) :
+        (start ? dateOnly(start) : '') + (end ? ' ～ ' + dateOnly(end) : '終了日時未定');
+      addText(notice, 'div', '', '');
+      var period = addText(notice, 'div', '', periodText);
+      period.id = 'bainari-maintenance-period';
     }
-    addText(page, 'div', 'brand', 'BAINARI システムメンテナンス' +
-      (data && data.updatedAt ? ' ／ 最終更新：' + String(data.updatedAt) : ''));
-    document.body.replaceChildren(page);
+
+    addText(notice, 'p', '', '対象のサービス・ホームページをご利用いただけません。');
+    addText(notice, 'p', '', '利用者の皆様にはご不便をおかけいたしますが、ご理解とご協力をお願いいたします。');
+    addText(notice, 'p', '', '※メンテナンスの状況により、終了予定時刻が前後する場合があります。');
+
+    wrap.appendChild(notice);
+    document.body.replaceChildren(hero, wrap);
   }
 
   function restorePage() {
@@ -145,6 +166,9 @@
     checkStatus();
     window.setInterval(checkStatus, CHECK_INTERVAL);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
 })();
