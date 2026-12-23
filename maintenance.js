@@ -42,6 +42,26 @@
     return null;
   }
 
+  function firstValue(object, names) {
+    for (var i = 0; i < names.length; i++) {
+      var value = object && object[names[i]];
+      if (value !== undefined && value !== null && String(value).trim() !== '') {
+        return String(value).trim();
+      }
+    }
+    return '';
+  }
+
+  function displayDate(value) {
+    if (!value) return '';
+    var text = String(value).trim();
+    // datetime-local values such as 2026-12-25T18:00
+    var match = text.match(/^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})/);
+    if (match) return match[1] + '年' + Number(match[2]) + '月' + Number(match[3]) +
+      '日 ' + match[4] + ':' + match[5];
+    return text;
+  }
+
   function renderMaintenance(service, updatedAt) {
     if (maintenanceShown || !document.body) return;
     maintenanceShown = true;
