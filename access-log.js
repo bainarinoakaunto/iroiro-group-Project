@@ -51,7 +51,7 @@
     document.body.appendChild(frame);
 
     var form = document.createElement('form');
-    form.method = 'GET';
+    form.method = 'POST';
     form.action = FORM_URL;
     form.target = frame.name;
     form.style.display = 'none';
