@@ -41,35 +41,23 @@
 
     var params = new URLSearchParams();
     params.set('entry.1390942320', new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }));
-    // URLの検索語・追加パラメータは記録しない
+    // 公式ホームページと同じGET送信・非表示iframe方式
     params.set('entry.600562719', location.origin + location.pathname);
     params.set('entry.32786128', document.title || '');
     params.set('entry.318452337', getDevice());
     params.set('entry.1152326462', getOS());
     params.set('entry.777710718', getBrowser());
 
-    // GoogleフォームへURLエンコード形式で送信。画面遷移中も送信を維持する。
     try {
-      if (navigator.sendBeacon) {
-        var body = new Blob([params.toString()], {
-          type: 'application/x-www-form-urlencoded;charset=UTF-8'
-        });
-        if (navigator.sendBeacon(FORM_URL, body)) return;
-      }
-    } catch (e) {}
-
-    // sendBeaconが使えない環境向けの送信方法
-    try {
-      var frame = document.createElement('iframe');
-      frame.name = 'bainariAccessLog_' + Date.now();
-      frame.title = 'アクセス記録送信';
-      frame.style.display = 'none';
-      document.body.appendChild(frame);
+      var iframe = document.createElement('iframe');
+      iframe.name = 'accessLogFrame_' + Date.now();
+      iframe.style.display = 'none';
+      document.body.appendChild(iframe);
 
       var form = document.createElement('form');
-      form.method = 'POST';
+      form.method = 'GET';
       form.action = FORM_URL;
-      form.target = frame.name;
+      form.target = iframe.name;
       form.style.display = 'none';
 
       params.forEach(function (value, key) {
@@ -82,10 +70,6 @@
 
       document.body.appendChild(form);
       form.submit();
-      window.setTimeout(function () {
-        if (form.parentNode) form.parentNode.removeChild(form);
-        if (frame.parentNode) frame.parentNode.removeChild(frame);
-      }, 15000);
     } catch (e) {
       console.warn('[BAINARI] アクセス記録の送信に失敗しました。', e);
     }
