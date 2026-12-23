@@ -111,8 +111,26 @@
   }
 
   function loadMaintenanceControl() {
+    if (document.querySelector('script[src*="maintenance.js"]')) return;
+
+    var serviceId = '';
+    var source = document.currentScript;
+    if (source) {
+      serviceId = source.getAttribute('data-bainari-service-id') ||
+        source.getAttribute('data-service-key') || '';
+    }
+    var meta = document.querySelector('meta[name="bainari-service-id"],meta[name="data-service-key"]');
+    if (!serviceId && meta) serviceId = meta.getAttribute('content') || '';
+    if (!serviceId && document.documentElement) {
+      serviceId = document.documentElement.getAttribute('data-bainari-service-id') || '';
+    }
+    if (!serviceId && document.body) {
+      serviceId = document.body.getAttribute('data-bainari-service-id') || '';
+    }
+
     var script = document.createElement('script');
-    script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js';
+    script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261223-4';
+    if (serviceId) script.setAttribute('data-bainari-service-id', serviceId);
     script.async = true;
     script.onerror = function () {
       console.warn('[BAINARI] メンテナンス状況の読み込みに失敗しました。');
