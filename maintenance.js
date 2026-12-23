@@ -39,13 +39,6 @@
     return null;
   }
   function safeText(el,tag,text) { var n=document.createElement(tag); n.textContent=String(text||''); el.appendChild(n); return n; }
-  function defaultScreen() {
-    return {title:'メンテナンスのお知らせ',heading:'システムメンテナンスのお知らせ',
-      body:'現在、システムメンテナンスを実施しております。',
-      backgroundColor:'#713b43',backgroundImage:'https://bainarinoakaunto.github.io/web/labo.png',
-      periodLabel:'上記の期間中、',footer:'利用者の皆様にはご不便をおかけいたしますが、ご理解とご協力をお願いいたします。',
-      note:'※メンテナンスの状況により、終了予定時刻が前後する場合があります。'};
-  }
   function render(service,data,global) {
     if(shown||!document.body) return;
     shown=true;
