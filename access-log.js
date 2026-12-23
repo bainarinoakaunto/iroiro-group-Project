@@ -127,6 +127,8 @@
     if (!serviceId && document.body) {
       serviceId = document.body.getAttribute('data-bainari-service-id') || '';
     }
+    // このリポジトリの旧ページは共通サービスID iroiro として扱う
+    if (!serviceId) serviceId = 'iroiro';
 
     var script = document.createElement('script');
     script.src = 'https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261223-4';
