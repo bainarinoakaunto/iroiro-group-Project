@@ -1,4 +1,4 @@
-/* BAINARI 共通メンテナンス制御 v20261223-3
+/* BAINARI 共通メンテナンス制御 v20261223-4
  * 新形式: globalMaintenance / maintenanceScreens
  * 旧形式: services[].status, maintenanceStartAt, maintenanceEndAt, maintenanceMessage
  * 旧ページ属性: data-service-key / data-bainari-service-id / meta[name=bainari-service-id]
