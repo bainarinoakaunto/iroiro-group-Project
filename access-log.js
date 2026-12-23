@@ -36,40 +36,59 @@
   }
 
   function sendAccessLog() {
+    if (window.__BAINARI_ACCESS_LOG_SENT__) return;
+    window.__BAINARI_ACCESS_LOG_SENT__ = true;
+
     var params = new URLSearchParams();
     params.set('entry.1390942320', new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }));
+    // URLの検索語・追加パラメータは記録しない
     params.set('entry.600562719', location.origin + location.pathname);
     params.set('entry.32786128', document.title || '');
     params.set('entry.318452337', getDevice());
     params.set('entry.1152326462', getOS());
     params.set('entry.777710718', getBrowser());
 
-    var frame = document.createElement('iframe');
-    frame.name = 'iroiroAccessLog_' + Date.now();
-    frame.title = 'アクセス記録送信';
-    frame.style.display = 'none';
-    document.body.appendChild(frame);
+    // GoogleフォームへURLエンコード形式で送信。画面遷移中も送信を維持する。
+    try {
+      if (navigator.sendBeacon) {
+        var body = new Blob([params.toString()], {
+          type: 'application/x-www-form-urlencoded;charset=UTF-8'
+        });
+        if (navigator.sendBeacon(FORM_URL, body)) return;
+      }
+    } catch (e) {}
 
-    var form = document.createElement('form');
-    form.method = 'POST';
-    form.action = FORM_URL;
-    form.target = frame.name;
-    form.style.display = 'none';
+    // sendBeaconが使えない環境向けの送信方法
+    try {
+      var frame = document.createElement('iframe');
+      frame.name = 'bainariAccessLog_' + Date.now();
+      frame.title = 'アクセス記録送信';
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
 
-    params.forEach(function (value, key) {
-      var input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = key;
-      input.value = value;
-      form.appendChild(input);
-    });
+      var form = document.createElement('form');
+      form.method = 'POST';
+      form.action = FORM_URL;
+      form.target = frame.name;
+      form.style.display = 'none';
 
-    document.body.appendChild(form);
-    form.submit();
-    window.setTimeout(function () {
-      if (form.parentNode) form.parentNode.removeChild(form);
-      if (frame.parentNode) frame.parentNode.removeChild(frame);
-    }, 10000);
+      params.forEach(function (value, key) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      window.setTimeout(function () {
+        if (form.parentNode) form.parentNode.removeChild(form);
+        if (frame.parentNode) frame.parentNode.removeChild(frame);
+      }, 15000);
+    } catch (e) {
+      console.warn('[BAINARI] アクセス記録の送信に失敗しました。', e);
+    }
   }
 
   function showNotice() {
