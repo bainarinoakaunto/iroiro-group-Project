@@ -75,39 +75,16 @@
     }
   }
 
-  function showNotice() {
-    var style = document.createElement('style');
-    style.textContent =
-      '.iroiro-access-notice{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:16px;padding:13px 18px;background:rgba(0,0,0,.92);color:#fff;box-shadow:0 -3px 15px rgba(0,0,0,.25);font-family:Arial,sans-serif}' +
-      '.iroiro-access-notice-text{font-size:12px;line-height:1.6}' +
-      '.iroiro-access-notice button{flex-shrink:0;padding:9px 23px;border:0;border-radius:20px;background:#fff;color:#006F68;font-size:13px;font-weight:bold;cursor:pointer}' +
-      '@media(max-width:700px){.iroiro-access-notice{gap:9px;padding:10px 11px}.iroiro-access-notice-text{font-size:10px}.iroiro-access-notice button{padding:8px 16px;font-size:12px}}';
-    document.head.appendChild(style);
-
-    var notice = document.createElement('div');
-    notice.className = 'iroiro-access-notice';
-    notice.setAttribute('role', 'note');
-
-    var message = document.createElement('div');
-    message.className = 'iroiro-access-notice-text';
-    message.textContent = 'このサイトでは、アクセス日時・ページURL・ページ名・端末・OS・ブラウザ等のアクセス情報を記録しています。個人を識別・特定できる情報は取得していません。';
-
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'OK';
-    button.setAttribute('aria-label', 'アクセス記録のお知らせを閉じる');
-    button.addEventListener('click', function () {
-      if (notice.parentNode) notice.parentNode.removeChild(notice);
-      try { sessionStorage.setItem('iroiroAccessNoticeAccepted', '1'); } catch (e) {}
-    });
-
-    notice.appendChild(message);
-    notice.appendChild(button);
-
-    try {
-      if (sessionStorage.getItem('iroiroAccessNoticeAccepted') === '1') return;
-    } catch (e) {}
-    document.body.appendChild(notice);
+  function loadCookieConsent() {
+    if (document.querySelector('script[data-site-cookie-consent]')) return;
+    var script = document.createElement('script');
+    script.src = 'https://bainarinoakaunto.github.io/cookie-consent.js?v=20261225-1';
+    script.async = true;
+    script.setAttribute('data-site-cookie-consent', '1');
+    script.onerror = function () {
+      console.warn('[Site] Cookie設定の読み込みに失敗しました。');
+    };
+    document.head.appendChild(script);
   }
 
   function loadMaintenanceControl() {
@@ -141,7 +118,7 @@
   }
 
   function start() {
-    showNotice();
+    loadCookieConsent();
     sendAccessLog();
     loadMaintenanceControl();
   }
