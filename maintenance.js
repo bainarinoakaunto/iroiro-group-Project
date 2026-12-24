@@ -1,6 +1,6 @@
-/* BAINARI 共通メンテナンス制御 v20261224-2
+/* BAINARI 共通メンテナンス制御 v20261224-3
  * ページアクセス時に1回だけ中央JSONを取得。定期取得・ページ再読み込みは行わない。
- * 新旧JSON両対応。共通メンテナンス画面に現在時刻・中央情報更新日時・予定時刻を表示。
+ * 新旧JSON両対応。旧来のシンプルな中央配置画面に戻し、予定時刻のみ表示。
  */
 (function () {
   'use strict';
@@ -117,53 +117,28 @@
         get(m, ['message', 'notice', 'description'])
     };
   }
-  function showMaintenance(settings, data) {
+  function showMaintenance(settings) {
     if (!document.body) return;
-    var nowText = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-    var updated = dateText(get(data, ['updatedAt', 'updated_at', 'lastUpdated', 'timestamp']));
     var start = dateText(settings.start);
     var end = dateText(settings.end);
     var message = settings.message || '現在、システムメンテナンスを実施しております。';
-    var rows = '';
-    if (start) rows += '<p class="maintenance-time-row"><span>開始日時</span><strong>' + esc(start) + '</strong></p>';
-    if (end) rows += '<p class="maintenance-time-row"><span>終了予定</span><strong>' + esc(end) + '</strong></p>';
+    var schedule = '';
+    if (start) schedule += '開始予定：' + esc(start) + '<br>';
+    if (end) schedule += '終了予定：' + esc(end);
+    if (!schedule) schedule = '予定時刻：現在調整中';
     document.title = 'メンテナンス中';
-    document.documentElement.style.background = '#f8f8f8';
     document.body.innerHTML =
-      '<main class="bainari-maintenance" role="status" aria-live="polite">' +
-        '<section class="bainari-maintenance-panel">' +
-          '<h1>ただいまメンテナンス中です</h1>' +
-          '<p class="maintenance-message">' + esc(message).replace(/\n/g, '<br>') + '</p>' +
-          rows +
-          '<div class="maintenance-meta">' +
-            '<p><span>現在時刻</span><strong id="bainari-current-time">' + esc(nowText) + '</strong></p>' +
-            (updated ? '<p><span>情報更新日時</span><strong>' + esc(updated) + '</strong></p>' : '') +
-          '</div>' +
-          '<p class="maintenance-footer">ご不便をおかけいたしますが、終了までしばらくお待ちください。</p>' +
-        '</section>' +
-      '</main>';
-    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#333;font-family:Arial,"Noto Sans JP",sans-serif;';
-    var style = document.createElement('style');
-    style.textContent =
-      '.bainari-maintenance{min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8f8f8;color:#333}' +
-      '.bainari-maintenance-panel{box-sizing:border-box;width:min(100%,620px);padding:30px 28px;background:#fff;border:1px solid #e5e5e5;border-radius:8px;text-align:center}' +
-      '.bainari-maintenance h1{font-size:22px;font-weight:600;margin:0 0 22px;color:#333}' +
-      '.bainari-maintenance p{line-height:1.8;margin:12px 0}' +
-      '.bainari-maintenance .maintenance-message{font-size:15px;white-space:normal}' +
-      '.bainari-maintenance .maintenance-time-row{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #eee;padding-top:10px;text-align:left;font-size:14px}' +
-      '.bainari-maintenance .maintenance-time-row strong{font-weight:500;text-align:right}' +
-      '.bainari-maintenance .maintenance-meta{margin-top:22px;padding-top:12px;border-top:1px solid #eee;color:#666;font-size:12px}' +
-      '.bainari-maintenance .maintenance-meta p{display:flex;justify-content:space-between;gap:12px;margin:5px 0}' +
-      '.bainari-maintenance .maintenance-meta strong{font-weight:400;text-align:right}' +
-      '.bainari-maintenance .maintenance-footer{margin-top:22px;font-size:12px;color:#777}' +
-      '@media(max-width:480px){.bainari-maintenance-panel{padding:24px 18px}.bainari-maintenance h1{font-size:19px}.bainari-maintenance .maintenance-time-row,.bainari-maintenance .maintenance-meta p{display:block}.bainari-maintenance .maintenance-time-row strong,.bainari-maintenance .maintenance-meta strong{display:block;text-align:center;margin-top:3px}}';
-    document.head.appendChild(style);
-    var clock = document.getElementById('bainari-current-time');
-    if (clock) {
-      window.setInterval(function () {
-        clock.textContent = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-      }, 1000);
-    }
+      '<center><br><br><br><br>' +
+      '<h2>ただいまメンテナンス中です</h2>' +
+      '<p>' + esc(message).replace(/\\n/g, '<br>') + '<br><br>' +
+      '<strong>予定時刻</strong><br>' + schedule + '<br><br>' +
+      'ご不便をおかけいたしますが、しばらく経ってから再度アクセスしてください。</p>' +
+      '</center>';
+    document.body.setAttribute('bgcolor', '#f8f8f8');
+    document.body.setAttribute('text', '#333333');
+    document.documentElement.style.background = '#f8f8f8';
+    document.body.style.background = '#f8f8f8';
+    document.body.style.color = '#333333';
   }
   async function checkOnce() {
     var controller = new AbortController();
@@ -188,7 +163,7 @@
       } else {
         settings = serviceSettings(findService(data, serviceId()), now);
       }
-      if (settings) showMaintenance(settings, data);
+      if (settings) showMaintenance(settings);
     } catch (e) {
       console.warn('[BAINARI] メンテナンス情報の取得に失敗しました。ページ表示は継続します。', e);
     } finally {
