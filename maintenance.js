@@ -136,7 +136,7 @@
           '<p class="maintenance-message">' + esc(message).replace(/\n/g, '<br>') + '</p>' +
           rows +
           '<div class="maintenance-meta">' +
-            '<p><span>現在時刻</span><strong>' + esc(nowText) + '</strong></p>' +
+            '<p><span>現在時刻</span><strong id="bainari-current-time">' + esc(nowText) + '</strong></p>' +
             (updated ? '<p><span>情報更新日時</span><strong>' + esc(updated) + '</strong></p>' : '') +
           '</div>' +
           '<p class="maintenance-footer">ご不便をおかけいたしますが、終了までしばらくお待ちください。</p>' +
@@ -158,6 +158,12 @@
       '.bainari-maintenance .maintenance-footer{margin-top:22px;font-size:12px;color:#777}' +
       '@media(max-width:480px){.bainari-maintenance-panel{padding:24px 18px}.bainari-maintenance h1{font-size:19px}.bainari-maintenance .maintenance-time-row,.bainari-maintenance .maintenance-meta p{display:block}.bainari-maintenance .maintenance-time-row strong,.bainari-maintenance .maintenance-meta strong{display:block;text-align:center;margin-top:3px}}';
     document.head.appendChild(style);
+    var clock = document.getElementById('bainari-current-time');
+    if (clock) {
+      window.setInterval(function () {
+        clock.textContent = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+      }, 1000);
+    }
   }
   async function checkOnce() {
     var controller = new AbortController();
