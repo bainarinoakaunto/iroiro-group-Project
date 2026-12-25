@@ -1,4 +1,4 @@
-/* BAINARI 共通メンテナンス制御 v20261224-3
+/* BAINARI 共通メンテナンス制御 v20261225-4
  * ページアクセス時に1回だけ中央JSONを取得。定期取得・ページ再読み込みは行わない。
  * 新旧JSON両対応。旧来のシンプルな中央配置画面に戻し、予定時刻のみ表示。
  */
@@ -125,13 +125,13 @@
     var schedule = '';
     if (start) schedule += '開始予定：' + esc(start) + '<br>';
     if (end) schedule += '終了予定：' + esc(end);
-    if (!schedule) schedule = '予定時刻：現在調整中';
+
     document.title = 'メンテナンス中';
     document.body.innerHTML =
       '<center><br><br><br><br>' +
       '<h2>ただいまメンテナンス中です</h2>' +
       '<p>' + esc(message).replace(/\\n/g, '<br>') + '<br><br>' +
-      '<strong>予定時刻</strong><br>' + schedule + '<br><br>' +
+      (schedule ? '<strong>予定時刻</strong><br>' + schedule + '<br><br>' : '') +
       'ご不便をおかけいたしますが、しばらく経ってから再度アクセスしてください。</p>' +
       '</center>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
