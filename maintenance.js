@@ -120,12 +120,20 @@
   function showMaintenance(settings) {
     if (!document.body) return;
     var message = settings.message || '現在、システムメンテナンスを実施しております。';
+    var started = dateText(settings.start) || '開始日時を確認中';
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
     document.body.innerHTML =
       '<main class="bainari-maintenance-screen">' +
-        '<h2>ただいまメンテナンス中です</h2>' +
-        '<p>' + esc(message).replace(/\n/g, '<br>') + '</p>' +
+        '<section class="bainari-maintenance-content" aria-labelledby="maintenance-heading">' +
+          '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
+          '<p class="maintenance-lead">現在、システムの安全性を確認しています。</p>' +
+          '<div class="maintenance-detail">' +
+            '<p class="maintenance-message">' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+            '<p class="maintenance-start"><span>メンテナンス開始日時</span><strong>' + esc(started) + '</strong></p>' +
+          '</div>' +
+          '<p class="maintenance-request">ご不便をおかけいたしますが、確認が完了するまでしばらくお待ちください。</p>' +
+        '</section>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
     document.body.setAttribute('text', '#333333');
@@ -133,16 +141,19 @@
     var style = document.createElement('style');
     style.textContent =
       '.bainari-maintenance-screen{' +
-        'box-sizing:border-box;width:100%;margin:0 auto;padding:15vh 24px 40px;' +
-        'text-align:center;color:#333333;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;' +
+        'box-sizing:border-box;min-height:100vh;width:100%;display:flex;justify-content:center;align-items:flex-start;' +
+        'padding:12vh 22px 48px;text-align:center;color:#333333;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;' +
       '}' +
-      '.bainari-maintenance-screen h2{' +
-        'margin:0 0 26px;font-size:24px;font-weight:600;line-height:1.5;' +
-      '}' +
-      '.bainari-maintenance-screen p{' +
-        'margin:0 auto;max-width:760px;font-size:16px;font-weight:400;line-height:1.9;' +
-      '}' +
-      '@media(max-width:600px){.bainari-maintenance-screen{padding-top:15vh;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.bainari-maintenance-screen h2{font-size:22px;margin-bottom:24px;}.bainari-maintenance-screen p{font-size:15px;line-height:1.9;}}';
+      '.bainari-maintenance-content{width:100%;max-width:720px;}' +
+      '.bainari-maintenance-content h1{margin:0 0 16px;font-size:clamp(22px,3vw,28px);font-weight:650;line-height:1.5;}' +
+      '.maintenance-lead{margin:0 0 30px;font-size:16px;line-height:1.8;}' +
+      '.maintenance-detail{margin:0 auto;max-width:650px;text-align:left;}' +
+      '.maintenance-message{margin:0 0 24px;font-size:15px;line-height:2;}' +
+      '.maintenance-start{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9;padding:14px 2px;font-size:14px;line-height:1.7;}' +
+      '.maintenance-start span{color:#666;}' +
+      '.maintenance-start strong{font-weight:600;color:#333;}' +
+      '.maintenance-request{margin:24px 0 0;font-size:14px;line-height:1.8;color:#555;}' +
+      '@media(max-width:600px){.bainari-maintenance-screen{padding:12vh 20px 40px;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.bainari-maintenance-content h1{font-size:22px;}.maintenance-lead{font-size:15px;margin-bottom:24px;}.maintenance-detail{width:100%;}.maintenance-message{font-size:14px;}.maintenance-start{display:block;font-size:13px;}.maintenance-start span,.maintenance-start strong{display:block;}.maintenance-start strong{margin-top:4px;}.maintenance-request{font-size:13px;}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
