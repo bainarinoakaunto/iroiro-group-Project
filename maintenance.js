@@ -119,7 +119,7 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    var message = settings.message || 'システムの不具合（脆弱性）に関する安全性確保の予防的措置として、iroiroの全ページを一時的に停止しています。\\n現在、システムの点検と脆弱性への対応、安全性の確認を進めております。\\nご不便をおかけいたしますが、確認と対策が完了するまでしばらくお待ちください。';
+    var message = settings.message || 'システムの不具合（脆弱性）に関する安全性確保の予防的措置として、iroiroの全ページを一時的に停止しています。\\nご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。';
     var started = settings.start === '2027-01-01T15:00:00+09:00' ? '2027/1/1' : (dateText(settings.start) || '日付を確認中');
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
