@@ -124,38 +124,36 @@
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
     document.body.innerHTML =
-      '<main class="maintenance-page">' +
-        '<section class="maintenance-panel" aria-labelledby="maintenance-heading">' +
-          '<p class="maintenance-eyebrow">SYSTEM MAINTENANCE</p>' +
+      '<main class="bainari-maintenance-screen">' +
+        '<section class="bainari-maintenance-content" aria-labelledby="maintenance-heading">' +
           '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
-          '<p class="maintenance-intro">現在、システムの安全性を確認しています。</p>' +
-          '<div class="maintenance-copy">' +
-            '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+          '<p class="maintenance-lead">現在、システムの安全性を確認しています。</p>' +
+          '<div class="maintenance-detail">' +
+            '<p class="maintenance-message">' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+            '<p class="maintenance-start"><span>メンテナンス開始日時</span><strong>' + esc(started) + '</strong></p>' +
           '</div>' +
-          '<div class="maintenance-date">' +
-            '<span class="maintenance-date-label">メンテナンス開始日時</span>' +
-            '<time>' + esc(started) + '</time>' +
-          '</div>' +
-          '<p class="maintenance-footer">確認が完了するまで、しばらくお待ちください。</p>' +
+          '<p class="maintenance-request">ご不便をおかけいたしますが、確認が完了するまでしばらくお待ちください。</p>' +
         '</section>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
-    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#30343a;';
+    document.body.setAttribute('text', '#333333');
+    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#333333;';
     var style = document.createElement('style');
     style.textContent =
-      '*{box-sizing:border-box;}' +
-      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:64px 24px 80px;background:#f8f8f8;color:#30343a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}' +
-      '.maintenance-panel{width:100%;max-width:660px;margin:0 auto;text-align:center;}' +
-      '.maintenance-eyebrow{margin:0 0 25px;color:#858b92;font-size:11px;font-weight:600;letter-spacing:.19em;}' +
-      '.maintenance-panel h1{margin:0;color:#252a30;font-size:clamp(24px,4vw,31px);font-weight:650;letter-spacing:.025em;line-height:1.55;}' +
-      '.maintenance-intro{margin:17px 0 0;color:#5d646c;font-size:16px;line-height:1.9;}' +
-      '.maintenance-copy{max-width:570px;margin:42px auto 0;padding:0 8px;}' +
-      '.maintenance-copy p{margin:0;color:#41474e;font-size:15px;line-height:2.15;overflow-wrap:anywhere;}' +
-      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:8px;margin:38px auto 0;padding:19px 12px 18px;border-top:1px solid #dedfe1;border-bottom:1px solid #dedfe1;}' +
-      '.maintenance-date-label{color:#747b83;font-size:12px;letter-spacing:.04em;}' +
-      '.maintenance-date time{color:#30363d;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}' +
-      '.maintenance-footer{margin:29px 0 0;color:#747b83;font-size:13px;line-height:1.9;}' +
-      '@media(max-width:600px){.maintenance-page{align-items:flex-start;padding:18vh 23px 48px;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.maintenance-eyebrow{margin-bottom:22px;font-family:system-ui,sans-serif;font-size:10px;}.maintenance-panel h1{font-size:22px;line-height:1.7;}.maintenance-intro{margin-top:14px;font-size:14px;}.maintenance-copy{margin-top:34px;padding:0 2px;}.maintenance-copy p{font-size:14px;line-height:2.15;}.maintenance-date{margin-top:32px;padding:16px 8px;}.maintenance-date-label{font-size:12px;}.maintenance-date time{font-size:14px;}.maintenance-footer{margin-top:24px;font-size:12px;}}';
+      '.bainari-maintenance-screen{' +
+        'box-sizing:border-box;min-height:100vh;width:100%;display:flex;justify-content:center;align-items:flex-start;' +
+        'padding:12vh 22px 48px;text-align:center;color:#333333;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;' +
+      '}' +
+      '.bainari-maintenance-content{width:100%;max-width:720px;}' +
+      '.bainari-maintenance-content h1{margin:0 0 16px;font-size:clamp(22px,3vw,28px);font-weight:650;line-height:1.5;}' +
+      '.maintenance-lead{margin:0 0 30px;font-size:16px;line-height:1.8;}' +
+      '.maintenance-detail{margin:0 auto;max-width:650px;text-align:left;}' +
+      '.maintenance-message{margin:0 0 24px;font-size:15px;line-height:2;}' +
+      '.maintenance-start{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9;padding:14px 2px;font-size:14px;line-height:1.7;}' +
+      '.maintenance-start span{color:#666;}' +
+      '.maintenance-start strong{font-weight:600;color:#333;}' +
+      '.maintenance-request{margin:24px 0 0;font-size:14px;line-height:1.8;color:#555;}' +
+      '@media(max-width:600px){.bainari-maintenance-screen{padding:12vh 20px 40px;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.bainari-maintenance-content h1{font-size:22px;}.maintenance-lead{font-size:15px;margin-bottom:24px;}.maintenance-detail{width:100%;}.maintenance-message{font-size:14px;}.maintenance-start{display:block;font-size:13px;}.maintenance-start span,.maintenance-start strong{display:block;}.maintenance-start strong{margin-top:4px;}.maintenance-request{font-size:13px;}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
