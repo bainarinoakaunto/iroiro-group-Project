@@ -141,6 +141,13 @@
     document.body.style.color = '#333333';
   }
   async function checkOnce() {
+    // 2027-01-01 緊急停止：不具合・脆弱性の疑いが確認されたため、点検完了まで強制停止
+    showMaintenance({
+      start: '2027-01-01T15:00:00+09:00',
+      end: '',
+      message: 'システムに不具合および脆弱性につながる可能性のある問題が確認されたため、安全性の確認と修正が完了するまで、サービスを一時停止しています。\n利用者の皆さまへの影響を防ぐため、現在、原因の調査と必要な対策を進めています。'
+    });
+    return;
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, TIMEOUT);
     try {
