@@ -129,7 +129,9 @@
           '<p class="maintenance-eyebrow">SYSTEM MAINTENANCE</p>' +
           '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
           '<p class="maintenance-intro">安全性確保のため、予防的措置として停止しています。</p>' +
-          '<div class="maintenance-copy"><p>' + esc(message).replace(/\\n/g, '<br>') + '</p></div>' +
+          '<div class="maintenance-copy">' +
+            '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+          '</div>' +
           '<div class="maintenance-date">' +
             '<span class="maintenance-date-label">メンテナンス開始日</span>' +
             '<time>' + esc(started) + '</time>' +
@@ -138,23 +140,22 @@
         '</section>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
-    document.body.setAttribute('text', '#202124');
-    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#202124;';
+    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#30343a;';
     var style = document.createElement('style');
     style.textContent =
       '*{box-sizing:border-box;}' +
-      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:64px 24px 80px;background:#f8f8f8;color:#202124;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}' +
+      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:64px 24px 80px;background:#f8f8f8;color:#30343a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}' +
       '.maintenance-panel{width:100%;max-width:660px;margin:0 auto;text-align:center;}' +
-      '.maintenance-eyebrow{display:inline-block;margin:0 0 25px;padding:6px 12px;border-radius:3px;background:#e8f1f3;color:#244f5c;font-size:12px;font-weight:700;letter-spacing:.14em;}' +
-      '.maintenance-panel h1{margin:0;color:#17191c;font-size:clamp(25px,4.2vw,33px);font-weight:750;letter-spacing:.01em;line-height:1.55;}' +
-      '.maintenance-intro{margin:17px 0 0;color:#263b42;font-size:17px;font-weight:650;line-height:1.9;}' +
-      '.maintenance-copy{max-width:570px;margin:38px auto 0;padding:0 8px;}' +
-      '.maintenance-copy p{margin:0;color:#202124;font-size:16px;font-weight:550;line-height:2.05;overflow-wrap:anywhere;}' +
-      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:8px;margin:34px auto 0;padding:18px 12px;border:1px solid #c9dce1;border-left:3px solid #477f8c;border-radius:4px;background:#eef5f6;}' +
-      '.maintenance-date-label{color:#294c56;font-size:13px;font-weight:650;letter-spacing:.02em;}' +
-      '.maintenance-date time{color:#172f37;font-size:16px;font-weight:750;font-variant-numeric:tabular-nums;}' +
-      '.maintenance-footer{margin:25px 0 0;color:#343a40;font-size:14px;font-weight:550;line-height:1.9;}' +
-      '@media(max-width:600px){.maintenance-page{align-items:flex-start;padding:16vh 22px 48px;}.maintenance-eyebrow{margin-bottom:22px;font-size:11px;}.maintenance-panel h1{font-size:24px;line-height:1.65;}.maintenance-intro{margin-top:14px;font-size:15px;}.maintenance-copy{margin-top:30px;padding:0 2px;}.maintenance-copy p{font-size:15px;line-height:2.05;}.maintenance-date{margin-top:29px;padding:16px 8px;}.maintenance-date-label{font-size:12px;}.maintenance-date time{font-size:15px;}.maintenance-footer{margin-top:22px;font-size:13px;}}';
+      '.maintenance-eyebrow{display:inline-block;margin:0 0 25px;padding:6px 12px;border-radius:3px;background:#e8f1f3;color:#426b78;font-size:11px;font-weight:650;letter-spacing:.19em;}' +
+      '.maintenance-panel h1{margin:0;color:#26343a;font-size:clamp(24px,4vw,31px);font-weight:650;letter-spacing:.025em;line-height:1.55;}' +
+      '.maintenance-intro{margin:17px 0 0;color:#52717a;font-size:16px;line-height:1.9;}' +
+      '.maintenance-copy{max-width:570px;margin:42px auto 0;padding:0 8px;}' +
+      '.maintenance-copy p{margin:0;color:#41474e;font-size:15px;line-height:2.15;overflow-wrap:anywhere;}' +
+      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:8px;margin:38px auto 0;padding:19px 12px 18px;border:1px solid #d7e5e8;border-left:3px solid #6c9aa5;border-radius:4px;background:#f0f6f7;}' +
+      '.maintenance-date-label{color:#607d85;font-size:12px;letter-spacing:.04em;}' +
+      '.maintenance-date time{color:#294b55;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;}' +
+      '.maintenance-footer{margin:29px 0 0;color:#747b83;font-size:13px;line-height:1.9;}' +
+      '@media(max-width:600px){.maintenance-page{align-items:flex-start;padding:18vh 23px 48px;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.maintenance-eyebrow{margin-bottom:22px;font-family:system-ui,sans-serif;font-size:10px;}.maintenance-panel h1{font-size:22px;line-height:1.7;}.maintenance-intro{margin-top:14px;font-size:14px;}.maintenance-copy{margin-top:34px;padding:0 2px;}.maintenance-copy p{font-size:14px;line-height:2.15;}.maintenance-date{margin-top:32px;padding:16px 8px;}.maintenance-date-label{font-size:12px;}.maintenance-date time{font-size:14px;}.maintenance-footer{margin-top:24px;font-size:12px;}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
