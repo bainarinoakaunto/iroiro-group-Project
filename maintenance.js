@@ -119,7 +119,7 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    var message = settings.message || '現在、システムメンテナンスを実施しております。';
+    var message = settings.message || 'システムの安全性を確保するため、予防的措置として一時的にサービスを停止しています。現在、システムの点検および安全性の確認を行っております。';
     var started = settings.start === '2027-01-01T15:00:00+09:00' ? '2027/1/1〜' : (dateText(settings.start) || '開始日時を確認中');
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
@@ -128,7 +128,7 @@
         '<section class="maintenance-panel" aria-labelledby="maintenance-heading">' +
           '<p class="maintenance-eyebrow">SYSTEM MAINTENANCE</p>' +
           '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
-          '<p class="maintenance-intro">現在、システムの安全性を確認しています。</p>' +
+          '<p class="maintenance-intro">安全性確保のため、予防的措置として停止しています。</p>' +
           '<div class="maintenance-copy"><p>' + esc(message).replace(/\\n/g, '<br>') + '</p></div>' +
           '<div class="maintenance-date">' +
             '<span class="maintenance-date-label">メンテナンス開始日</span>' +
@@ -162,7 +162,7 @@
     showMaintenance({
       start: '2027-01-01T15:00:00+09:00',
       end: '',
-      message: '現在、システムに不具合および脆弱性につながる可能性のある問題が確認されたため、原因の調査と安全性の確認を行っております。\nご不便をおかけいたしますが、\nしばらく経ってから再度アクセスしてください。'
+      message: 'システムの安全性を確保するため、予防的措置として一時的にサービスを停止しています。\n現在、システムの点検および安全性の確認を行っております。\nご不便をおかけいたしますが、確認が完了するまでしばらくお待ちください。'
     });
     return;
     var controller = new AbortController();
