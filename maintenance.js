@@ -126,9 +126,10 @@
     document.body.innerHTML =
       '<main class="maintenance-page">' +
         '<section class="maintenance-panel" aria-labelledby="maintenance-heading">' +
+          '<div class="maintenance-icon" aria-hidden="true">🛠️</div>' +
           '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
           '<div class="maintenance-copy"><p>' + esc(message).replace(/\\\\n/g, '<br>') + '</p></div>' +
-          '<div class="maintenance-date"><span class="maintenance-date-label">メンテナンス実施日</span><time>' + esc(started) + '</time></div>' +
+          '<div class="maintenance-date"><span class="maintenance-date-label">予定</span><time>2027/1/1〜</time></div>' +
         '</section>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
@@ -141,7 +142,7 @@
       '.maintenance-panel{width:100%;max-width:760px;margin:0 auto;padding:20px;text-align:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow-wrap:anywhere;}' +
       '.maintenance-panel:before{display:none;}' +
       '.maintenance-panel h1{margin:12px 0;color:#203329;font-size:clamp(24px,6vw,42px);font-weight:700;letter-spacing:0;line-height:1.5;}' +
-      '.maintenance-panel:after{content:"🛠️";display:block;font-size:72px;line-height:1.3;}' +
+      '.maintenance-icon{font-size:72px;line-height:1.3;}' +
       '.maintenance-copy{max-width:660px;margin:22px auto 0;padding:0;}' +
       '.maintenance-copy p{margin:0;color:#203329;font-size:16px;font-weight:400;line-height:1.9;overflow-wrap:anywhere;}' +
       '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:5px;margin:22px auto 0;padding:0;background:transparent;border:0;border-radius:0;color:#203329;}' +
