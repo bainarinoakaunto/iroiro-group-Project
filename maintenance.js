@@ -136,16 +136,18 @@
     var style = document.createElement('style');
     style.textContent =
       '*{box-sizing:border-box;}' +
-      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:56px 24px;background:#f4fbfd;color:#26262c;font-family:"Outfit","Avenir Next","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.9;}' +
-      '.maintenance-panel{position:relative;width:100%;max-width:760px;margin:0 auto;padding:clamp(30px,6vw,58px);text-align:center;background:#fff;border:1px solid #dbe9ef;border-radius:24px;box-shadow:0 18px 46px -22px rgba(20,80,110,.28);overflow:hidden;}' +
-      '.maintenance-panel:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(100deg,#1fc2f0,#8a6bff 55%,#ff5fa8);}' +
-      '.maintenance-panel h1{margin:0;color:#26262c;font-size:clamp(23px,4vw,32px);font-weight:800;letter-spacing:.02em;line-height:1.5;}' +
-      '.maintenance-copy{max-width:660px;margin:26px auto 0;padding:0;}' +
-      '.maintenance-copy p{margin:0;color:#4b5b66;font-size:clamp(15px,2vw,17px);font-weight:500;line-height:2;overflow-wrap:anywhere;}' +
-      '.maintenance-date{display:inline-flex;flex-direction:column;align-items:center;gap:5px;margin:30px auto 0;padding:12px 28px;background:#e6f8fd;border:1px solid #dbe9ef;border-radius:14px;color:#233b49;}' +
-      '.maintenance-date-label{font-size:12px;font-weight:700;color:#0aa5d8;letter-spacing:.08em;}' +
-      '.maintenance-date time{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}'+
-      '@media(max-width:520px){.maintenance-page{padding:24px 14px}.maintenance-panel{border-radius:18px}.maintenance-copy{margin-top:20px}}';
+      'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7f5;color:#203329;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box;line-height:1.7;}' +
+      '.maintenance-page{min-height:100vh;width:100%;display:grid;place-items:center;padding:0;background:#f4f7f5;color:#203329;}' +
+      '.maintenance-panel{width:100%;max-width:760px;margin:0 auto;padding:20px;text-align:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow-wrap:anywhere;}' +
+      '.maintenance-panel:before{display:none;}' +
+      '.maintenance-panel h1{margin:12px 0;color:#203329;font-size:clamp(24px,6vw,42px);font-weight:700;letter-spacing:0;line-height:1.5;}' +
+      '.maintenance-panel:after{content:"🛠️";display:block;font-size:72px;line-height:1.3;}' +
+      '.maintenance-copy{max-width:660px;margin:22px auto 0;padding:0;}' +
+      '.maintenance-copy p{margin:0;color:#203329;font-size:16px;font-weight:400;line-height:1.9;overflow-wrap:anywhere;}' +
+      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:5px;margin:22px auto 0;padding:0;background:transparent;border:0;border-radius:0;color:#203329;}' +
+      '.maintenance-date-label{font-size:14px;font-weight:400;color:#203329;letter-spacing:0;}' +
+      '.maintenance-date time{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;}' +
+      '@media(max-width:520px){.maintenance-panel{padding:20px 10px}.maintenance-copy{margin-top:18px}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
