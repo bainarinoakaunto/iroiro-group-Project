@@ -119,34 +119,38 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    var start = dateText(settings.start);
-    var end = dateText(settings.end);
     var message = settings.message || '現在、システムメンテナンスを実施しております。';
-    var schedule = '';
-    if (start) schedule += '開始予定：' + esc(start) + '<br>';
-    if (end) schedule += '終了予定：' + esc(end);
-    if (!schedule) schedule = '予定時刻：現在調整中';
-
     document.title = 'メンテナンス中';
+    document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
     document.body.innerHTML =
-      '<center><br><br><br><br>' +
-      '<h2>ただいまメンテナンス中です</h2>' +
-      '<p>' + esc(message).replace(/\n/g, '<br>') + '<br><br>' +
-      (schedule ? '<strong>予定時刻</strong><br>' + schedule + '<br><br>' : '') +
-      'ご不便をおかけいたしますが、しばらく経ってから再度アクセスしてください。</p>' +
-      '</center>';
+      '<main class="bainari-maintenance-screen">' +
+        '<h2>ただいまメンテナンス中です</h2>' +
+        '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+      '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
     document.body.setAttribute('text', '#333333');
-    document.documentElement.style.background = '#f8f8f8';
-    document.body.style.background = '#f8f8f8';
-    document.body.style.color = '#333333';
+    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#333333;';
+    var style = document.createElement('style');
+    style.textContent =
+      '.bainari-maintenance-screen{' +
+        'box-sizing:border-box;width:100%;margin:0 auto;padding:16vh 5vw 40px;' +
+        'text-align:center;color:#333333;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;' +
+      '}' +
+      '.bainari-maintenance-screen h2{' +
+        'margin:0 0 34px;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:600;line-height:1.5;' +
+      '}' +
+      '.bainari-maintenance-screen p{' +
+        'margin:0 auto;max-width:1000px;font-size:clamp(1.15rem,3.5vw,1.9rem);font-weight:400;line-height:1.65;' +
+      '}' +
+      '@media(max-width:600px){.bainari-maintenance-screen{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;padding-top:16vh;}.bainari-maintenance-screen h2{margin-bottom:34px;}}';
+    document.head.appendChild(style);
   }
   async function checkOnce() {
     // 2027-01-01 緊急停止：不具合・脆弱性の疑いが確認されたため、点検完了まで強制停止
     showMaintenance({
       start: '2027-01-01T15:00:00+09:00',
       end: '',
-      message: 'システムに不具合および脆弱性につながる可能性のある問題が確認されたため、安全性の確認と修正が完了するまで、サービスを一時停止しています。\n利用者の皆さまへの影響を防ぐため、現在、原因の調査と必要な対策を進めています。'
+      message: '現在、システムに不具合および脆弱性につながる可能性のある問題が確認されたため、原因の調査と安全性の確認を行っております。\nご不便をおかけいたしますが、\nしばらく経ってから再度アクセスしてください。'
     });
     return;
     var controller = new AbortController();
