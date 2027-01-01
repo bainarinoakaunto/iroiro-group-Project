@@ -1,0 +1,25 @@
+name: Temporary backup archive
+on:
+  push:
+    branches:
+      - backup-2027-01-01-current
+    paths-ignore:
+      - '.github/workflows/temporary-backup.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backup-2027-01-01-current
+      - name: Create repository ZIP
+        run: |
+          zip -r /tmp/iroiro-group-Project-2027-01-01.zip . -x '.git/*' '.github/workflows/temporary-backup.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iroiro-group-Project-2027-01-01
+          path: /tmp/iroiro-group-Project-2027-01-01.zip
+          retention-days: 7
