@@ -136,15 +136,14 @@
     var style = document.createElement('style');
     style.textContent =
       '*{box-sizing:border-box;}' +
-      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:clamp(150px,17vh,290px) 24px 60px;background:#f8f8f8;color:#292929;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}' +
+      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:18vh 20px 48px;background:#f8f8f8;color:#292929;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}' +
       '.maintenance-panel{width:100%;max-width:760px;margin:0 auto;text-align:center;}' +
-      '.maintenance-panel h1{margin:0;color:#292929;font-size:clamp(23px,3.5vw,34px);font-weight:600;letter-spacing:.02em;line-height:1.7;}' +
-      '.maintenance-copy{max-width:720px;margin:34px auto 0;padding:0;}' +
-      '.maintenance-copy p{margin:0;color:#333;font-size:clamp(16px,2.2vw,25px);font-weight:400;line-height:1.95;overflow-wrap:anywhere;}' +
-      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:7px;margin:32px auto 0;padding:0;color:#333;}' +
-      '.maintenance-date-label{font-size:14px;}' +
-      '.maintenance-date time{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;}' +
-      '@media(max-width:600px){.maintenance-page{padding:17vh 20px 48px;}.maintenance-panel h1{font-size:clamp(22px,5.5vw,28px);line-height:1.7;}.maintenance-copy{margin-top:32px;}.maintenance-copy p{font-size:clamp(16px,4.3vw,20px);line-height:1.95;}.maintenance-date{margin-top:30px;}.maintenance-date-label{font-size:13px;}.maintenance-date time{font-size:15px;}}';
+      '.maintenance-panel h1{margin:0;color:#292929;font-size:22px;font-weight:600;letter-spacing:.02em;line-height:1.7;}' +
+      '.maintenance-copy{max-width:720px;margin:32px auto 0;padding:0;}' +
+      '.maintenance-copy p{margin:0;color:#333;font-size:16px;font-weight:400;line-height:1.95;overflow-wrap:anywhere;}' +
+      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:7px;margin:30px auto 0;padding:0;color:#333;}' +
+      '.maintenance-date-label{font-size:13px;}' +
+      '.maintenance-date time{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
