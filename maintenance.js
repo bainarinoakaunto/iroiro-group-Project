@@ -147,6 +147,22 @@
     document.head.appendChild(style);
   }
   async function checkOnce() {
+    // iroiro本体のページだけを対象にする。独立サービス・作品ページは通常表示。
+    var id = serviceId();
+    var iroiroCorePages = {
+      'iroiroPage025': true,
+      'iroiroPage026': true,
+      'iroiroPage031': true,
+      'iroiroPage035': true,
+      'iroiroPage039': true,
+      'iroiroPage040': true,
+      'iroiroPage041': true,
+      'iroiroPage042': true,
+      'iroiroPage046': true,
+      'iroiroPage052': true,
+      'iroiroPage054': true
+    };
+    if (!iroiroCorePages[id]) return;
     // 2027-01-01 予防的措置として、点検完了まで一時停止
     showMaintenance({
       start: '2027-01-01T15:00:00+09:00',
