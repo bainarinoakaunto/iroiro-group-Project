@@ -119,43 +119,32 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    var message = settings.message || 'システムの不具合（脆弱性）に関する確認および対策を行うため、安全性確保の予防的措置として一時的にサービスを停止しています。現在、システムの点検と脆弱性への対応、安全性の確認を進めております。';
+    var message = settings.message || 'システムの不具合（脆弱性）に関する確認および対策を行うため、安全性確保の予防的措置として一時的にサービスを停止しています。\\n現在、システムの点検と脆弱性への対応、安全性の確認を進めております。\\nご不便をおかけいたしますが、確認と対策が完了するまでしばらくお待ちください。';
     var started = settings.start === '2027-01-01T15:00:00+09:00' ? '2027/1/1' : (dateText(settings.start) || '日付を確認中');
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
     document.body.innerHTML =
       '<main class="maintenance-page">' +
         '<section class="maintenance-panel" aria-labelledby="maintenance-heading">' +
-          '<p class="maintenance-eyebrow">SYSTEM MAINTENANCE</p>' +
           '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
-          '<p class="maintenance-intro">安全性確保のため、予防的措置として停止しています。</p>' +
-          '<div class="maintenance-copy">' +
-            '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
-          '</div>' +
-          '<div class="maintenance-date">' +
-            '<span class="maintenance-date-label">メンテナンス実施日</span>' +
-            '<time>' + esc(started) + '</time>' +
-          '</div>' +
-          '<p class="maintenance-footer">確認が完了するまで、しばらくお待ちください。</p>' +
+          '<div class="maintenance-copy"><p>' + esc(message).replace(/\\\\n/g, '<br>') + '</p></div>' +
+          '<div class="maintenance-date"><span class="maintenance-date-label">メンテナンス実施日</span><time>' + esc(started) + '</time></div>' +
         '</section>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
-    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#30343a;';
+    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#292929;';
     var style = document.createElement('style');
     style.textContent =
       '*{box-sizing:border-box;}' +
-      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:64px 24px 80px;background:#f8f8f8;color:#30343a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}' +
-      '.maintenance-panel{width:100%;max-width:660px;margin:0 auto;text-align:center;}' +
-      '.maintenance-eyebrow{margin:0 0 25px;color:#858b92;font-size:11px;font-weight:600;letter-spacing:.19em;}' +
-      '.maintenance-panel h1{margin:0;color:#252a30;font-size:clamp(24px,4vw,31px);font-weight:650;letter-spacing:.025em;line-height:1.55;}' +
-      '.maintenance-intro{margin:17px 0 0;color:#5d646c;font-size:16px;line-height:1.9;}' +
-      '.maintenance-copy{max-width:570px;margin:42px auto 0;padding:0 8px;}' +
-      '.maintenance-copy p{margin:0;color:#41474e;font-size:15px;line-height:2.15;overflow-wrap:anywhere;}' +
-      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:8px;margin:38px auto 0;padding:19px 12px 18px;border-top:1px solid #dedfe1;border-bottom:1px solid #dedfe1;}' +
-      '.maintenance-date-label{color:#747b83;font-size:12px;letter-spacing:.04em;}' +
-      '.maintenance-date time{color:#30363d;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}' +
-      '.maintenance-footer{margin:29px 0 0;color:#747b83;font-size:13px;line-height:1.9;}' +
-      '@media(max-width:600px){.maintenance-page{align-items:flex-start;padding:18vh 23px 48px;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.maintenance-eyebrow{margin-bottom:22px;font-family:system-ui,sans-serif;font-size:10px;}.maintenance-panel h1{font-size:22px;line-height:1.7;}.maintenance-intro{margin-top:14px;font-size:14px;}.maintenance-copy{margin-top:34px;padding:0 2px;}.maintenance-copy p{font-size:14px;line-height:2.15;}.maintenance-date{margin-top:32px;padding:16px 8px;}.maintenance-date-label{font-size:12px;}.maintenance-date time{font-size:14px;}.maintenance-footer{margin-top:24px;font-size:12px;}}';
+      '.maintenance-page{min-height:100vh;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:clamp(150px,17vh,290px) 24px 60px;background:#f8f8f8;color:#292929;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}' +
+      '.maintenance-panel{width:100%;max-width:760px;margin:0 auto;text-align:center;}' +
+      '.maintenance-panel h1{margin:0;color:#292929;font-size:clamp(23px,3.5vw,34px);font-weight:600;letter-spacing:.02em;line-height:1.7;}' +
+      '.maintenance-copy{max-width:720px;margin:34px auto 0;padding:0;}' +
+      '.maintenance-copy p{margin:0;color:#333;font-size:clamp(16px,2.2vw,25px);font-weight:400;line-height:1.95;overflow-wrap:anywhere;}' +
+      '.maintenance-date{display:flex;flex-direction:column;align-items:center;gap:7px;margin:32px auto 0;padding:0;color:#333;}' +
+      '.maintenance-date-label{font-size:14px;}' +
+      '.maintenance-date time{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;}' +
+      '@media(max-width:600px){.maintenance-page{padding:17vh 20px 48px;}.maintenance-panel h1{font-size:clamp(22px,5.5vw,28px);line-height:1.7;}.maintenance-copy{margin-top:32px;}.maintenance-copy p{font-size:clamp(16px,4.3vw,20px);line-height:1.95;}.maintenance-date{margin-top:30px;}.maintenance-date-label{font-size:13px;}.maintenance-date time{font-size:15px;}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
