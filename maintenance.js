@@ -120,7 +120,7 @@
   function showMaintenance(settings) {
     if (!document.body) return;
     var message = settings.message || '現在、システムメンテナンスを実施しております。';
-    var started = dateText(settings.start) || '開始日時を確認中';
+    var started = settings.start === '2027-01-01T15:00:00+09:00' ? '2027/1/1〜' : (dateText(settings.start) || '開始日時を確認中');
     document.title = 'メンテナンス中';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;';
     document.body.innerHTML =
@@ -131,7 +131,7 @@
           '<p class="maintenance-intro">現在、システムの安全性を確認しています。</p>' +
           '<div class="maintenance-copy"><p>' + esc(message).replace(/\\n/g, '<br>') + '</p></div>' +
           '<div class="maintenance-date">' +
-            '<span class="maintenance-date-label">メンテナンス開始日時</span>' +
+            '<span class="maintenance-date-label">メンテナンス開始日</span>' +
             '<time>' + esc(started) + '</time>' +
           '</div>' +
           '<p class="maintenance-footer">確認が完了するまで、しばらくお待ちください。</p>' +
