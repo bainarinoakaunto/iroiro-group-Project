@@ -125,7 +125,7 @@
     document.body.innerHTML =
       '<main class="bainari-maintenance-screen">' +
         '<h2>ただいまメンテナンス中です</h2>' +
-        '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
+        '<p>' + esc(message).replace(/\n/g, '<br>') + '</p>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
     document.body.setAttribute('text', '#333333');
@@ -133,16 +133,16 @@
     var style = document.createElement('style');
     style.textContent =
       '.bainari-maintenance-screen{' +
-        'box-sizing:border-box;width:100%;margin:0 auto;padding:16vh 5vw 40px;' +
+        'box-sizing:border-box;width:100%;margin:0 auto;padding:15vh 24px 40px;' +
         'text-align:center;color:#333333;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;' +
       '}' +
       '.bainari-maintenance-screen h2{' +
-        'margin:0 0 34px;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:600;line-height:1.5;' +
+        'margin:0 0 26px;font-size:24px;font-weight:600;line-height:1.5;' +
       '}' +
       '.bainari-maintenance-screen p{' +
-        'margin:0 auto;max-width:1000px;font-size:clamp(1.15rem,3.5vw,1.9rem);font-weight:400;line-height:1.65;' +
+        'margin:0 auto;max-width:760px;font-size:16px;font-weight:400;line-height:1.9;' +
       '}' +
-      '@media(max-width:600px){.bainari-maintenance-screen{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;padding-top:16vh;}.bainari-maintenance-screen h2{margin-bottom:34px;}}';
+      '@media(max-width:600px){.bainari-maintenance-screen{padding-top:15vh;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}.bainari-maintenance-screen h2{font-size:22px;margin-bottom:24px;}.bainari-maintenance-screen p{font-size:15px;line-height:1.9;}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
