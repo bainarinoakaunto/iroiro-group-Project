@@ -119,72 +119,44 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    document.title = 'メンテナンスのお知らせ | iroiro';
+    document.title = 'システム停止のお知らせ | iroiro';
     document.documentElement.style.cssText = 'min-height:100%;background:#a9e9e7;overflow-x:hidden;';
     document.body.innerHTML =
       '<main class="maintenance-page">' +
         '<div class="maintenance-topline" aria-hidden="true"></div>' +
         '<article class="maintenance-panel" aria-labelledby="maintenance-heading">' +
-          '<header class="notice-header">' +
-            '<span class="notice-kicker">IROIRO GROUP / INFORMATION</span>' +
-            '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
-            '<p class="notice-lead">安全にご利用いただくため、iroiroの各ページを一時的に停止しています。</p>' +
-          '</header>' +
-          '<section class="notice-section">' +
-            '<h2>停止の理由</h2>' +
-            '<p>システムの不具合（脆弱性）に関する安全性確保のため、予防的措置として一時停止しています。現時点で、利用者の皆さまに安全にご利用いただける状態を確保することを優先し、公開を停止しています。</p>' +
-          '</section>' +
-          '<section class="notice-section">' +
-            '<h2>対象となる範囲</h2>' +
-            '<p>本対応の対象は、<strong>iroiro-group-Project内の全ページ</strong>です。一部のページだけではなく、同プロジェクト内のページを共通の案内画面に切り替えています。</p>' +
-          '</section>' +
-          '<section class="notice-section">' +
-            '<h2>現在の対応について</h2>' +
-            '<p>安全性への影響を確認し、必要な修正および再発防止に向けた確認を進めるため、ページの公開を一時的に見合わせています。安全性を確認できるまでは、通常のページ表示を再開しません。</p>' +
-          '</section>' +
-          '<section class="notice-section notice-schedule">' +
-            '<h2>実施予定</h2>' +
-            '<p class="notice-date"><span>予定</span><time>2027/1/1〜</time></p>' +
-            '<p class="notice-small">終了日時は現時点で確定していません。確認状況に応じて案内を更新します。</p>' +
-          '</section>' +
-          '<section class="notice-section">' +
-            '<h2>ご利用の皆さまへ</h2>' +
-            '<p>停止中は、対象ページの閲覧や各機能をご利用いただけません。復旧までお待ちくださいますようお願いいたします。</p>' +
-          '</section>' +
-          '<footer class="notice-footer">' +
-            '<p>ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
-            '<p class="notice-signature">iroiro Group</p>' +
-          '</footer>' +
+          '<span class="notice-kicker">IROIRO GROUP / INFORMATION</span>' +
+          '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
+          '<p class="notice-lead">現在、iroiroの各ページを一時的に停止しています。</p>' +
+          '<div class="notice-rule"></div>' +
+          '<p>今回の停止は、システムの安全性を確保するための<strong>予防的措置</strong>です。現時点で脆弱性による被害が確認されたという告知ではなく、今後も安心してご利用いただけるよう、念のため公開を見合わせています。</p>' +
+          '<p>対象は、iroiro-group-Project内の全ページです。現在、システムの状態や安全性について確認を行っており、必要に応じた対応を進めています。確認が完了し、安全に利用できる状態と判断できるまで、通常のページや各機能はご利用いただけません。</p>' +
+          '<p class="notice-date"><span>予定</span><time>2027/1/1〜</time></p>' +
+          '<p>終了日時はまだ確定していません。再開時期については、確認状況を踏まえて改めてお知らせします。</p>' +
+          '<p class="notice-apology">ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
+          '<p class="notice-signature">iroiro Group</p>' +
         '</article>' +
-        '<p class="notice-bottom">この画面は、iroiro-group-Projectのメンテナンスに関するお知らせです。</p>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#a9e9e7');
     document.body.style.cssText = 'margin:0;min-height:100vh;background:#a9e9e7;color:#203329;font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden;';
     var style = document.createElement('style');
     style.textContent =
-      '*{box-sizing:border-box;}' +
-      'html{min-height:100%;scroll-behavior:smooth;}' +
-      'body{margin:0;min-height:100vh;}' +
-      '.maintenance-page{width:100%;min-height:100vh;padding:clamp(14px,3vw,34px);background:#a9e9e7;}' +
-      '.maintenance-topline{height:7px;width:100%;margin:0 0 clamp(18px,3vw,30px);background:#08b9df;}' +
-      '.maintenance-panel{width:100%;max-width:none;margin:0 auto;padding:clamp(22px,4vw,52px);background:#fff;border:2px solid #08b9df;border-radius:0;box-shadow:none;overflow-wrap:anywhere;}' +
-      '.notice-header{padding:0 0 22px;border-bottom:1px solid #d6e9ec;}' +
-      '.notice-kicker{display:inline-block;color:#078eae;font-size:12px;font-weight:700;letter-spacing:.12em;}' +
-      '.notice-header h1{margin:10px 0 8px;color:#173b49;font-size:clamp(26px,4vw,40px);line-height:1.4;}' +
-      '.notice-lead{margin:0;color:#38545d;font-size:clamp(15px,1.7vw,18px);}' +
-      '.notice-section{padding:22px 0;border-bottom:1px solid #e1ecee;}' +
-      '.notice-section h2{margin:0 0 10px;padding-left:12px;border-left:5px solid #08b9df;color:#087f9b;font-size:clamp(18px,2vw,22px);line-height:1.5;}' +
-      '.notice-section p{margin:0;color:#293d43;font-size:clamp(15px,1.5vw,17px);line-height:2;}' +
-      '.notice-section strong{color:#173b49;}' +
-      '.notice-date{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}' +
-      '.notice-date span{display:inline-block;padding:3px 12px;border:1px solid #08b9df;color:#087f9b;font-size:14px;font-weight:700;}' +
-      '.notice-date time{color:#173b49;font-size:clamp(20px,2.5vw,26px);font-weight:700;font-variant-numeric:tabular-nums;}' +
-      '.notice-section .notice-small{margin-top:8px;color:#60777d;font-size:13px;}' +
-      '.notice-footer{padding-top:24px;}' +
-      '.notice-footer p{margin:0;color:#293d43;font-size:15px;line-height:1.9;}' +
-      '.notice-footer .notice-signature{margin-top:14px;color:#087f9b;font-weight:700;text-align:right;}' +
-      '.notice-bottom{max-width:none;margin:14px auto 0;color:#31565e;font-size:12px;text-align:center;}' +
-      '@media(max-width:600px){.maintenance-page{padding:12px}.maintenance-topline{margin-bottom:16px}.maintenance-panel{padding:22px 18px}.notice-section{padding:18px 0}.notice-header{padding-bottom:18px}}';
+      '*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh}' +
+      '.maintenance-page{width:100%;min-height:100vh;padding:clamp(12px,2.5vw,26px);background:#a9e9e7}' +
+      '.maintenance-topline{height:6px;width:100%;margin:0 0 18px;background:#08b9df}' +
+      '.maintenance-panel{width:100%;max-width:780px;margin:0 auto;padding:clamp(20px,3vw,30px);background:#fff;border:2px solid #08b9df;border-radius:0;box-shadow:none;overflow-wrap:anywhere}' +
+      '.notice-kicker{color:#078eae;font-size:11px;font-weight:700;letter-spacing:.1em}' +
+      '.maintenance-panel h1{margin:7px 0 5px;color:#173b49;font-size:clamp(22px,3vw,30px);line-height:1.4}' +
+      '.notice-lead{margin:0;color:#38545d;font-size:15px}' +
+      '.notice-rule{height:1px;margin:16px 0;background:#d6e9ec}' +
+      '.maintenance-panel>p{margin:0 0 15px;color:#293d43;font-size:15px;line-height:1.9}' +
+      '.maintenance-panel strong{color:#087f9b}' +
+      '.maintenance-panel .notice-date{display:flex;align-items:center;gap:12px;margin:18px 0 12px}' +
+      '.notice-date span{padding:2px 10px;border:1px solid #08b9df;color:#087f9b;font-size:13px;font-weight:700}' +
+      '.notice-date time{color:#173b49;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}' +
+      '.maintenance-panel .notice-apology{margin-top:20px;margin-bottom:4px;padding-top:15px;border-top:1px solid #e1ecee}' +
+      '.maintenance-panel .notice-signature{margin:8px 0 0;color:#087f9b;font-weight:700;text-align:right}' +
+      '@media(max-width:600px){.maintenance-page{padding:10px}.maintenance-topline{margin-bottom:12px}.maintenance-panel{padding:18px 16px}.maintenance-panel>p{font-size:14px;line-height:1.85}}';
     document.head.appendChild(style);
   }
   async function checkOnce() {
