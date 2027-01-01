@@ -133,7 +133,7 @@
             '<p>' + esc(message).replace(/\\n/g, '<br>') + '</p>' +
           '</div>' +
           '<div class="maintenance-date">' +
-            '<span class="maintenance-date-label">メンテナンス開始日</span>' +
+            '<span class="maintenance-date-label">メンテナンス開始予定日</span>' +
             '<time>' + esc(started) + '</time>' +
           '</div>' +
           '<p class="maintenance-footer">確認が完了するまで、しばらくお待ちください。</p>' +
@@ -159,7 +159,7 @@
     document.head.appendChild(style);
   }
   async function checkOnce() {
-    // 2027-01-01 緊急停止：不具合・脆弱性の疑いが確認されたため、点検完了まで強制停止
+    // 2027-01-01 予防的措置として、点検完了まで一時停止
     showMaintenance({
       start: '2027-01-01T15:00:00+09:00',
       end: '',
