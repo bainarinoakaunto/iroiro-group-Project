@@ -158,7 +158,7 @@
     // iroiro-group-Project 内の全ページを対象にする。
     // 現在のページID（iroiroPage001〜iroiroPage054）を共通画面へ統一。
     // 欠番の iroiroPage023 はページが存在しないため対象外。
-    if (!/^iroiroPage\\d{3}$/.test(id) && id !== 'iroiro') return;
+    if (!/^iroiroPage\d{3}$/.test(id) && id !== 'iroiro') return;
     // 2027-01-01 予防的措置として、点検完了まで一時停止
     showMaintenance({
       start: '2027-01-01T15:00:00+09:00',
