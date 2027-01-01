@@ -140,7 +140,7 @@
       'body{margin:0;min-height:100vh;background:#a9e9e7;color:#203329;font-family:sans-serif;line-height:1.7;}' +
       '.maintenance-page{position:relative;min-height:100vh;width:100%;display:flex;align-items:stretch;padding:clamp(14px,3vw,32px);padding-top:clamp(28px,5vw,54px);background:#a9e9e7;color:#203329;}' +
       '.maintenance-page:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:#08b9df;}' +
-      '.maintenance-panel{width:100%;max-width:none;min-height:calc(100vh - 82px);margin:0;padding:clamp(24px,5vw,64px);text-align:left;background:#fff;border:2px solid #f3a1a1;border-radius:0;box-shadow:none;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;}' +
+      '.maintenance-panel{width:100%;max-width:none;min-height:calc(100vh - 82px);margin:0;padding:clamp(24px,5vw,64px);text-align:left;background:#fff;border:2px solid #08b9df;border-radius:0;box-shadow:none;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;}' +
       '.maintenance-panel:before{display:none;}' +
       '.maintenance-panel h1{margin:12px 0 20px;color:#203329;font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:0;line-height:1.5;}' +
       '.maintenance-icon{font-size:clamp(48px,7vw,72px);line-height:1.3;}' +
