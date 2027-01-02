@@ -119,13 +119,13 @@
   }
   function showMaintenance(settings) {
     if (!document.body) return;
-    document.title = 'システム停止のお知らせ | iroiro';
+    document.title = 'ただいまメンテナンス中です | iroiro';
     document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;overflow-x:hidden;';
     document.body.innerHTML =
       '<main class="maintenance-page">' +
         '<div class="maintenance-topline" aria-hidden="true"></div>' +
         '<article class="maintenance-panel" aria-labelledby="maintenance-heading">' +
-          '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
+          '<h1 id="maintenance-heading">ただいまメンテナンス中です</h1>' +
           '<p class="notice-lead">現在、システムに重大な不具合（脆弱性）が確認されたため、システムの安全性を確保するための予防的措置として、「iroiro-group-Project」内のすべてのホームページの公開を停止しています。</p>' +
           '<p>なお、現時点で脆弱性による被害は確認されていません。</p>' +
           
