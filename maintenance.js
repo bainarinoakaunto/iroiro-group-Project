@@ -120,12 +120,11 @@
   function showMaintenance(settings) {
     if (!document.body) return;
     document.title = 'システム停止のお知らせ | iroiro';
-    document.documentElement.style.cssText = 'min-height:100%;background:#a9e9e7;overflow-x:hidden;';
+    document.documentElement.style.cssText = 'min-height:100%;background:#f8f8f8;overflow-x:hidden;';
     document.body.innerHTML =
       '<main class="maintenance-page">' +
         '<div class="maintenance-topline" aria-hidden="true"></div>' +
         '<article class="maintenance-panel" aria-labelledby="maintenance-heading">' +
-          '<span class="notice-kicker">IROIRO GROUP / INFORMATION</span>' +
           '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
           '<p class="notice-lead">現在、システムに重大な不具合（脆弱性）が確認されたため、システムの安全性を確保するための予防的措置として、「iroiro-group-Project」内のすべてのホームページの公開を停止しています。</p>' +
           '<div class="notice-rule"></div>' +
@@ -136,7 +135,7 @@
           '<p class="notice-signature">iroiro Group</p>' +
         '</article>' +
       '</main>';
-    document.body.setAttribute('bgcolor', '#a9e9e7');
+    document.body.setAttribute('bgcolor', '#f8f8f8');
     document.body.style.cssText = 'margin:0;min-height:100vh;background:#a9e9e7;color:#203329;font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden;';
     var style = document.createElement('style');
     style.textContent =
