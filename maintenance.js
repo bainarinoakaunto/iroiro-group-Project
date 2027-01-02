@@ -131,7 +131,7 @@
           '<div class="notice-rule"></div>' +
           '<p>なお、現時点で脆弱性による被害は確認されていません。</p>' +
           
-          '<p class="notice-date"><span>予定</span><time>2027/1/1〜</time></p>' +
+          '<p class="notice-date"><span>実施日</span><time>2027/1/1〜</time></p>' +
           '<p class="notice-apology">ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
           '<p class="notice-signature">iroiro Group</p>' +
         '</article>' +
