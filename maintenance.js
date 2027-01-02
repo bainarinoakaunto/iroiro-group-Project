@@ -136,14 +136,13 @@
         '</article>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
-    document.body.style.cssText = 'margin:0;min-height:100vh;background:#a9e9e7;color:#203329;font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden;';
+    document.body.style.cssText = 'margin:0;min-height:100vh;background:#f8f8f8;color:#203329;font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden;';
     var style = document.createElement('style');
     style.textContent =
       '*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh}' +
-      '.maintenance-page{width:100%;min-height:100vh;padding:clamp(12px,2.5vw,26px);background:#a9e9e7}' +
+      '.maintenance-page{width:100%;min-height:100vh;padding:clamp(12px,2.5vw,26px);background:#f8f8f8}' +
       '.maintenance-topline{height:6px;width:100%;margin:0 0 18px;background:#08b9df}' +
       '.maintenance-panel{width:100%;max-width:780px;margin:0 auto;padding:clamp(20px,3vw,30px);background:#fff;border:2px solid #08b9df;border-radius:0;box-shadow:none;overflow-wrap:anywhere}' +
-      '.notice-kicker{color:#078eae;font-size:11px;font-weight:700;letter-spacing:.1em}' +
       '.maintenance-panel h1{margin:7px 0 5px;color:#173b49;font-size:clamp(22px,3vw,30px);line-height:1.4}' +
       '.notice-lead{margin:0;color:#38545d;font-size:15px}' +
       '.notice-rule{height:1px;margin:16px 0;background:#d6e9ec}' +
