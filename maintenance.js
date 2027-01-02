@@ -131,7 +131,6 @@
           
           '<p class="notice-date"><span>実施日</span><time>2027/1/1〜</time></p>' +
           '<p class="notice-apology">ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
-          '<p class="notice-signature">iroiro Group</p>' +
         '</article>' +
       '</main>';
     document.body.setAttribute('bgcolor', '#f8f8f8');
@@ -150,7 +149,6 @@
       '.notice-date span{padding:2px 10px;border:1px solid #08b9df;color:#087f9b;font-size:13px;font-weight:700}' +
       '.notice-date time{color:#173b49;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}' +
       '.maintenance-panel .notice-apology{margin-top:20px;margin-bottom:4px;padding-top:15px;border-top:1px solid #e1ecee}' +
-      '.maintenance-panel .notice-signature{margin:8px 0 0;color:#087f9b;font-weight:700;text-align:right}' +
       '@media(max-width:600px){.maintenance-page{padding:10px}.maintenance-topline{margin-bottom:12px}.maintenance-panel{padding:18px 16px}.maintenance-panel>p{font-size:14px;line-height:1.85}}';
     document.head.appendChild(style);
   }
