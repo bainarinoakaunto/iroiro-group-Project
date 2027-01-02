@@ -127,9 +127,9 @@
         '<article class="maintenance-panel" aria-labelledby="maintenance-heading">' +
           '<span class="notice-kicker">IROIRO GROUP / INFORMATION</span>' +
           '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
-          '<p class="notice-lead">現在、iroiro-group-Projectの全ページを一時的に停止しています。</p>' +
+          '<p class="notice-lead">現在、システムに重大な不具合（脆弱性）が確認されたため、システムの安全性を確保するための予防的措置として、「iroiro-group-Project」内のすべてのホームページの公開を停止しています。</p>' +
           '<div class="notice-rule"></div>' +
-          '<p>今回の停止は、システムの安全性を確保するための<strong>予防的措置</strong>です。現時点で脆弱性による被害が確認されたという告知ではなく、今後も安心してご利用いただけるよう、念のため公開を見合わせています。</p>' +
+          '<p>なお、現時点で脆弱性による被害は確認されていません。</p>' +
           
           '<p class="notice-date"><span>予定</span><time>2027/1/1〜</time></p>' +
           '<p class="notice-apology">ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
