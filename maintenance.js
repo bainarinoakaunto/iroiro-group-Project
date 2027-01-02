@@ -127,12 +127,12 @@
         '<article class="maintenance-panel" aria-labelledby="maintenance-heading">' +
           '<span class="notice-kicker">IROIRO GROUP / INFORMATION</span>' +
           '<h1 id="maintenance-heading">システム停止のお知らせ</h1>' +
-          '<p class="notice-lead">現在、iroiroの各ページを一時的に停止しています。</p>' +
+          '<p class="notice-lead">現在、iroiro-group-Projectの全ページを一時的に停止しています。</p>' +
           '<div class="notice-rule"></div>' +
           '<p>今回の停止は、システムの安全性を確保するための<strong>予防的措置</strong>です。現時点で脆弱性による被害が確認されたという告知ではなく、今後も安心してご利用いただけるよう、念のため公開を見合わせています。</p>' +
-          '<p>対象は、iroiro-group-Project内の全ページです。現在、システムの状態や安全性について確認を行っており、必要に応じた対応を進めています。確認が完了し、安全に利用できる状態と判断できるまで、通常のページや各機能はご利用いただけません。</p>' +
+          
           '<p class="notice-date"><span>予定</span><time>2027/1/1〜</time></p>' +
-          '<p>終了日時はまだ確定していません。再開時期については、確認状況を踏まえて改めてお知らせします。</p>' +
+          '<p>再開時期は現時点で確定していません。公開再開については、確認が取れ次第お知らせいたします。</p>' +
           '<p class="notice-apology">ご不便とご迷惑をおかけしておりますことを、深くお詫び申し上げます。</p>' +
           '<p class="notice-signature">iroiro Group</p>' +
         '</article>' +
